@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Журнал героя 2027</title>
+<meta name="claude:search" content="Личный план развития на 2027–2031 годы в виде журнала фэнтези-RPG: квесты с галочками и опытом, развилки с выбором ветки, казна с калькулятором пути к 20 и 40 млн рублей, путь на 1, 3 и 5 лет с ролью, доходом, казной и условием перехода, дерево навыков, карта похода, угрозы рынка и пересмотр карьерного вектора. Ночная бирюзовая карта с горами, дорогой и вершиной, огненные и золотые акценты. Похоже на журнал заданий и экран персонажа в ролевой игре; также трекер целей и финансовый калькулятор.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal campaign journal, warm and sure of itself
+   IDEA the travel journal of an original northern fantasy realm: road map, quest log, treasury ledger, skill tree, bestiary
+   PICTURE a night map of the road from the camp (December 2026) over the hills to the summit treasury of 2031, with the fork of 2029
+   COLOUR deep lake-teal ground and panels, birch-white ink, ember for quests and the hero, coin gold for the treasury, moss for things done
+   TYPE Alegreya 800 for titles and big figures, Alegreya Sans for text
+   LAYOUT title and character sheet over a full-bleed map band, then the 1/3/5-year path as three aligned cards; sections as two-part spreads; phone: title, map, sheet, then sections */
+:root{color-scheme:dark;--bg:#0b2d31;--bg2:#0e363b;--bg3:#154249;--line:#2a5a60;--ink:#f3eee3;--ink2:#bfd2cc;--ink3:#93b3ac;--ember:#ff7849;--ember2:#8f3a1f;--gold:#f2c457;--gold2:#b98b2c;--moss:#9fd383;--deep:#082326;--f1:'Alegreya',Georgia,'Times New Roman',serif;--f2:'Alegreya Sans','Segoe UI',Roboto,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f2);overflow-x:clip}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--f1);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-weight:800;font-size:clamp(38px,5.2vw,58px);line-height:1.02}
+h2{font-weight:800;font-size:clamp(28px,3.3vw,40px);line-height:1.08;max-width:26em}
+h3{font-weight:700;font-size:21px;line-height:1.25}
+h4{font:700 17px/1.3 var(--f2);letter-spacing:0}
+p{margin:0}
+ul,ol{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,5vw,76px) max(4vw,16px)}
+.alt{background:var(--bg2)}
+.lead{font-size:18px;color:var(--ink2);max-width:46em;margin-top:12px}
+.note{font-size:14px;color:var(--ink3);margin-top:8px}
+.sec3{margin-top:34px;margin-bottom:12px}
+.nw{white-space:nowrap}
+.nav{position:sticky;top:0;z-index:20;background:var(--deep);border-bottom:1px solid var(--line)}
+.nav .in{max-width:calc(1240px + 2*max(4vw,16px));margin:0 auto;display:flex;align-items:center;gap:2px;overflow-x:auto;padding:4px max(4vw,16px);scrollbar-width:none}
+.nav .in::-webkit-scrollbar{display:none}
+.nav a{flex:none;color:var(--ink2);text-decoration:none;padding:11px 11px;border-radius:8px;font-weight:500;font-size:15px}
+.nav a:hover{color:var(--ink);background:var(--bg3)}
+.nav .brand{font:800 19px var(--f1);color:var(--ink);margin-right:10px;padding-left:0}
+@media(max-width:899px){.nav{position:static}}
+.hero{padding-bottom:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"t s" "m m";gap:30px clamp(24px,4vw,56px);align-items:end}
+.htitle{grid-area:t}.sheet{grid-area:s}.hmap{grid-area:m}
+.htitle .lead{font-size:19px;color:var(--ink)}
+.cls{margin-top:14px;color:var(--ink2)}
+.cls b{color:var(--ember)}
+@media(max-width:899px){.hgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "m" "s";gap:22px}.hero{padding-bottom:clamp(40px,5vw,76px)}}
+.bleed{margin-inline:calc(50% - 50vw)}
+.mapwrap{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:var(--line) transparent}
+.map{position:relative;min-width:700px;height:clamp(340px,33vw,470px)}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map text{font:600 14px var(--f2);fill:var(--ink);paint-order:stroke;stroke:var(--deep);stroke-width:4px;stroke-linejoin:round}
+.map text .yr{font:800 17px var(--f1)}
+.map text.cap{fill:var(--gold)}
+.map text.here{fill:var(--ember);font-weight:700}
+.maphint{display:none;font-size:14px;color:var(--ink3);padding:8px max(4vw,16px) 0}
+@media(max-width:700px){.maphint{display:block}}
+.sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px}
+.stat .k{font-size:14px;color:var(--ink3)}
+.stat .v{font:800 32px/1.05 var(--f1)}
+.stat .v small{font:500 15px var(--f2);color:var(--ink2)}
+.stat .v2{font:700 17px/1.35 var(--f2)}
+.stat .sub{font-size:14px;color:var(--ink2)}
+.bar{position:relative;height:10px;border-radius:6px;background:var(--bg3)}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--ember);transition:width .5s ease}
+.bar.gold i{background:var(--gold)}
+.bar .mk{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+@media(max-width:600px){.stat .v{font-size:28px}.stat{padding:12px 12px 14px}}
+@media(max-width:340px){.sheet{grid-template-columns:minmax(0,1fr)}}
+.chip{display:inline-block;font:700 13px/1 var(--f2);padding:6px 8px;border-radius:999px;background:var(--bg3);color:var(--ink);white-space:nowrap}
+.chip.hot{background:var(--ember);color:#22110a}
+.chip.past{background:transparent;color:var(--ink3);padding-inline:0}
+.xp{font:700 13px var(--f2);color:var(--gold);white-space:nowrap}
+.box{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:1px 0 0;border:2px solid var(--ink3);border-radius:6px;display:grid;place-content:center;cursor:pointer;background:transparent}
+.box:checked{background:var(--moss);border-color:var(--moss)}
+.box:checked::after{content:"";width:11px;height:6px;border:3px solid var(--bg);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:34px;align-items:start}
+@media(max-width:899px){.qgrid{grid-template-columns:minmax(0,1fr)}}
+.orders,.fog{list-style:none;padding:0;display:grid;gap:10px}
+.orders{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1099px){.orders{grid-template-columns:minmax(0,1fr)}}
+.orders li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.orders .row{margin-top:auto}
+.fogp{margin-top:14px}
+.fog{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 24px;margin-top:10px}
+@media(max-width:1099px){.fog{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.fog{grid-template-columns:minmax(0,1fr)}}
+.orders .who{font-size:15px;color:var(--ink2)}
+.orders .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--ink3);padding-top:4px}
+.fog li{color:var(--ink2);padding-left:18px;position:relative}
+.fog li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;border:2px solid var(--ink3)}
+.fog b{color:var(--ink)}
+.chap{margin-bottom:26px}
+.chead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:4px}
+.chead span{color:var(--ink2);font-size:15px}
+.chead .cnt{font:700 15px var(--f2);color:var(--ink);white-space:nowrap}
+.ql{list-style:none;padding:0}
+.chk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 8px;border-radius:10px;cursor:pointer}
+.chk:hover{background:var(--bg3)}
+.chk .meta{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.chk.done .t{color:var(--ink3);text-decoration:line-through;text-decoration-thickness:1px}
+.forks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:28px}
+.fork{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.fork .d{font:800 30px/1 var(--f1)}
+.fork .w{font-size:14px;color:var(--ink3);margin-top:4px}
+.fork .qq{font-weight:700;font-size:17px;line-height:1.35}
+.fork .opts{display:grid;gap:8px;margin-top:auto}
+.opt{display:block;width:100%;text-align:left;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px/1.35 var(--f2);cursor:pointer}
+.opt b{display:block;font-size:13px;color:var(--ink3);margin-bottom:2px}
+.opt:hover{border-color:var(--ink3)}
+.opt[aria-pressed=true]{border-color:var(--ember);background:color-mix(in srgb,var(--ember) 18%,var(--bg))}
+.opt[aria-pressed=true] b{color:var(--ember)}
+.fork.made .opt[aria-pressed=false]{opacity:.5}
+@media(max-width:1099px){.forks{grid-template-columns:minmax(0,1fr)}.fork{display:grid;grid-template-columns:9em minmax(0,1fr);column-gap:20px;align-items:start}.fork .dd{grid-row:span 3}}
+@media(max-width:600px){.fork{grid-template-columns:minmax(0,1fr)}.fork .dd{grid-row:auto}}
+.tgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);grid-template-areas:"c r";gap:clamp(20px,3vw,40px);margin-top:28px;align-items:start}
+.tctl{grid-area:c;display:grid;gap:14px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px}
+.tres{grid-area:r;display:grid;gap:12px}
+@media(max-width:899px){.tgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"r" "c"}}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg3);color:var(--ink);font:600 15px/1.2 var(--f2);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{border-color:var(--ink3)}
+.btn[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#241a05}
+.btn.ghost{background:transparent}
+.pwhat{font-size:15px;color:var(--ink2);min-height:3em}
+.fld{display:grid;gap:6px;font-size:15px;color:var(--ink2)}
+.fld b{color:var(--gold)}
+.fld input[type=number]{font:600 17px var(--f2);color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--gold);background:transparent;cursor:pointer}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.big>div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.big .k{font-size:14px;color:var(--ink3)}
+.big .v{font:800 clamp(26px,3vw,38px)/1.1 var(--f1);color:var(--gold);white-space:nowrap}
+.big .s{font-size:14px;color:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.legend i.ln{height:2px;width:18px;border-radius:0;vertical-align:4px;background:var(--ink3)}
+.tfig{position:relative;height:clamp(300px,30vw,390px);background:var(--bg);border:1px solid var(--line);border-radius:16px;touch-action:pan-y}
+.tfig svg{position:absolute;inset:0;width:100%;height:100%}
+.tfig svg text{font:14px var(--f2);fill:var(--ink2)}
+.tfig svg text.lab{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.tip{position:absolute;z-index:2;pointer-events:none;background:var(--ink);color:var(--deep);font:600 14px/1.35 var(--f2);padding:8px 10px;border-radius:8px;white-space:nowrap}
+.tgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:40px;align-items:start}
+@media(max-width:899px){.tgrid2{grid-template-columns:minmax(0,1fr)}}
+.tgrid2 h3{margin-bottom:10px}
+.tgrid2 h3+table,.tgrid2 .scroll{margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--ink3);font-weight:600}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.ok{color:var(--moss);font-weight:700}
+.split{display:flex;height:30px;border-radius:8px;overflow:hidden;gap:2px}
+.slist{list-style:none;padding:0;margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;font-size:15px;color:var(--ink2)}
+.slist i,.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.notes{margin-top:22px;padding-left:20px;color:var(--ink2);font-size:15px;display:grid;gap:8px}
+.tree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,48px);margin-top:28px;align-items:start}
+.bcol .branch+.branch{margin-top:34px}
+@media(max-width:899px){.tree{grid-template-columns:minmax(0,1fr)}}
+.branch h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.branch h3 span{font:700 15px var(--f2);color:var(--ink2);white-space:nowrap}
+.branch .bw{color:var(--ink2);font-size:15px;margin:4px 0 12px}
+.nodes{list-style:none;padding:0;position:relative}
+.nodes::before{content:"";position:absolute;left:21px;top:26px;bottom:26px;width:2px;background:var(--line)}
+.node{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:8px 0}
+.gem{width:44px;height:44px;display:grid;place-items:center;position:relative}
+.gem::before{content:"";position:absolute;inset:7px;transform:rotate(45deg);border-radius:7px;background:var(--bg3);border:2px solid var(--ink3)}
+.gem span{position:relative;font:700 12px var(--f2);color:var(--ink);white-space:nowrap}
+.node.on .gem::before{background:var(--moss);border-color:var(--moss)}
+.node.on .gem span{color:var(--bg)}
+.node.locked{opacity:.62}
+.wq{font:500 14px var(--f2);color:var(--ink3);white-space:nowrap;margin-left:4px}
+.node p{font-size:15px;color:var(--ink2);margin-top:3px}
+.node p.art{color:var(--ink)}
+.node label{display:inline-flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-size:15px;color:var(--ink2)}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px}
+.panel h4{margin-bottom:8px}
+.ladder{list-style:none;padding:0;display:grid;gap:8px}
+.ladder li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:15px}
+.ladder li span{grid-column:1/-1;color:var(--ink2);font-size:14px}
+.ladder li b{font-weight:700}
+.forbid{margin-top:14px}
+.forbid li{color:var(--ink2);padding-left:22px;position:relative;margin-top:6px;list-style:none}
+.forbid ul{padding:0}
+.forbid li::before{content:"";position:absolute;left:2px;top:.62em;width:12px;height:2px;background:var(--ember);transform:rotate(45deg);box-shadow:none}
+.forbid li::after{content:"";position:absolute;left:2px;top:.62em;width:12px;height:2px;background:var(--ember);transform:rotate(-45deg)}
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px;align-items:stretch}
+.stage{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.stage .p{font:800 24px/1 var(--f1)}
+.stage p{font-size:15px;color:var(--ink2)}
+.stage p.m{color:var(--ink)}
+.stage .cap{margin-top:auto;color:var(--gold);font-weight:700;font-size:15px}
+.stage .warn{font-size:14px;color:var(--ember)}
+.duo{display:grid;gap:12px}
+.duo .stage{flex:1}
+@media(max-width:1099px){.stages{grid-template-columns:minmax(0,1fr)}}
+.ai{display:grid;gap:14px;margin-top:12px}
+.airow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:6px 24px;align-items:start}
+.airow .bar{height:12px;margin-top:8px}
+.airow .bar i{background:var(--gold)}
+.airow h4 span{color:var(--gold);margin-left:8px;white-space:nowrap}
+.airow p{font-size:15px;color:var(--ink2)}
+.airow p b{color:var(--ink);font-weight:600}
+@media(max-width:700px){.airow{grid-template-columns:minmax(0,1fr)}}
+.mobs,.allies{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.traps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:1099px){.mobs,.allies{grid-template-columns:repeat(2,minmax(0,1fr))}.traps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.mobs,.allies,.traps{grid-template-columns:minmax(0,1fr)}}
+.mob{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.mob .mf{font:800 40px/1 var(--f1);color:var(--ember)}
+.mob .mu{font-size:15px;color:var(--ink)}
+.mob p{font-size:15px;color:var(--ink2)}
+.mob .beat{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);color:var(--ink)}
+.mob .beat b{color:var(--moss)}
+.mob .src{font-size:13px;color:var(--ink3)}
+.mob .src a{color:var(--ink3)}
+.ally .mf{color:var(--moss);font-size:32px}
+.pips{display:inline-flex;gap:3px;vertical-align:1px;margin-right:8px}
+.pips i{width:10px;height:10px;border-radius:2px;background:var(--bg3)}
+.pips i.on{background:var(--ember)}
+.vgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start}
+@media(min-width:900px){.vgrid>div:first-child{position:sticky;top:70px}}
+@media(max-width:899px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+.means{list-style:none;padding:0;display:grid;gap:16px;margin-top:14px}
+.means li{display:grid;gap:3px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.means b{font:700 19px/1.3 var(--f1)}
+.means span{color:var(--ink2)}
+.fix{padding-left:20px;display:grid;gap:8px;color:var(--ink2);margin-top:10px}
+.rules{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px;counter-reset:r}
+@media(max-width:1099px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rules>li{padding:14px 16px 16px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;font-size:18px;line-height:1.4;counter-increment:r}
+.rules>li::before{content:counter(r);display:block;width:30px;height:30px;margin-bottom:10px;border-radius:50%;background:var(--ember);color:#22110a;font:800 17px/30px var(--f1);text-align:center}
+.rules>li.stopli{counter-increment:none;background:var(--deep);border-color:var(--ember);font-size:16px}
+.rules>li.stopli::before{content:none}
+.stopli ul{padding-left:20px;display:grid;gap:4px;margin:8px 0 10px}
+.stopli p{color:var(--ember);font-weight:700}
+.sched{list-style:none;padding:0;margin-top:24px;display:grid;grid-template-columns:max-content minmax(0,1fr) auto;column-gap:0}
+.sched li{display:contents}
+.sched li>*{padding:12px 0;border-bottom:1px solid var(--line)}
+.sched .wn{font:800 20px/1.3 var(--f1);white-space:nowrap;padding-right:28px}
+.sched .wh{text-align:right;white-space:nowrap;color:var(--ink2);padding-left:16px}
+.kd{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:10px;vertical-align:1px}
+.wsum{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;color:var(--ink2);font-size:15px}
+@media(max-width:600px){.sched{grid-template-columns:minmax(0,1fr) auto}.sched .wn{grid-column:1/-1;border-bottom:0;padding-bottom:0}}
+.hcta{margin-top:18px}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#241a05}
+.btn.gold:hover{background:#f6d27a;border-color:#f6d27a}
+.pathb{background:var(--deep)}
+.hzs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px;margin-top:28px}
+.hz{grid-row:span 7;display:grid;grid-template-rows:subgrid;row-gap:0;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:0 18px 8px}
+.hz>div{padding:14px 0;border-top:1px solid var(--line)}
+.hz>.hh{border-top:0;padding-top:18px}
+.hz>.hg{border-top:0;padding:6px 0}
+.hn{font:800 46px/1 var(--f1);color:var(--ember)}
+.hy{font:700 17px var(--f2);color:var(--ink2);margin-top:6px}
+.hh h3{margin-top:10px}
+.hz .k{font-size:14px;color:var(--ink3);margin-bottom:5px}
+.hz p,.hz li{font-size:16px}
+.hz ul{padding-left:18px;display:grid;gap:5px}
+.cv{font:800 36px/1.05 var(--f1);color:var(--gold);white-space:nowrap}
+.cv small{font:500 15px var(--f2);color:var(--ink2)}
+.hz .bar{margin:10px 0 8px}
+.hz p.cs{font-size:14px;color:var(--ink2)}
+.gbox{height:100%;background:var(--bg2);border:1px solid var(--ember);border-radius:12px;padding:12px 14px}
+.gbox .k{color:var(--ember);font-weight:700}
+.hz>.hc p{color:var(--ink2);font-size:15px}
+@media(max-width:999px){.hzs{grid-template-columns:minmax(0,1fr);row-gap:16px}.hz{grid-row:auto;grid-template-rows:none;display:block;padding-bottom:14px}.hz>.hr{display:grid;grid-template-columns:10em minmax(0,1fr);column-gap:20px}.hz>.hr>.k{margin:2px 0 0}.hz>.hg{padding:14px 0 4px}}
+@media(max-width:600px){.hz>.hr{display:block}.hz>.hr>.k{margin:0 0 5px}.hn{font-size:40px}.cv{font-size:32px}}
+.cta{background:var(--ember2)}
+.cta .lead{color:var(--ink)}
+.nextl{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.nextl li{background:color-mix(in srgb,var(--deep) 55%,transparent);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:17px}
+.nextl .chip{align-self:flex-start}
+@media(max-width:899px){.nextl{grid-template-columns:minmax(0,1fr)}}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta .btn{background:var(--deep);border-color:transparent}
+.foot{background:var(--deep);font-size:15px;color:var(--ink2)}
+.fgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px)}
+@media(max-width:899px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.foot p+p{margin-top:10px}
+.srcl{padding-left:18px;display:grid;gap:6px;margin-top:10px}
+.srcl a{color:var(--ink2)}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 6px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Разделы журнала"><div class="in">
+<a class="brand" href="#hero">Журнал героя</a>
+<a href="#path">1, 3 и 5 лет</a><a href="#quests">Квесты</a><a href="#forks">Развилки</a><a href="#treasury">Казна</a><a href="#skills">Навыки</a><a href="#map">Карта</a><a href="#threats">Угрозы</a><a href="#verdict">Вердикт</a><a href="#codex">Кодекс</a><a href="#week">Неделя</a>
+</div></nav>
+
+<header id="hero" class="band hero">
+<div class="wrap hgrid">
+<div class="htitle">
+<h1>Журнал героя 2027–2031</h1>
+<p class="lead" id="hero-lead">Главный квест — казна: 20 млн как минимум и 40 млн как цель. Расчёт ниже, в разделе «Казна».</p>
+<p class="cls">Класс: <b>зодчий ИИ</b>, архитектор, который внедряет ИИ. Проверка рынка в декабре 2026 года вектор не меняет, меняет тактику.</p>
+<p class="hcta"><a class="btn gold" href="#path">Путь на 1, 3 и 5 лет</a></p>
+</div>
+<div class="sheet" id="sheet">
+<div class="stat"><div class="k">Уровень похода</div><div class="v" id="s-lvl">1</div><div class="bar"><i id="s-xpbar" style="width:0"></i></div><div class="sub" id="s-xp"></div><div class="sub" id="s-xpsrc"></div></div>
+<div class="stat"><div class="k">Казна сейчас</div><div class="v"><span id="s-cap">10</span> <small>из 40 млн</small></div><div class="bar gold"><i id="s-capbar" style="width:25%"></i><b class="mk" style="left:50%"></b></div><div class="sub">Метка — цель-минимум 20 млн</div></div>
+<div class="stat"><div class="k">Ближайшая развилка</div><div class="v" id="s-gate">—</div><div class="sub" id="s-gateq"></div></div>
+<div class="stat"><div class="k">Ближайшее задание</div><div class="v2" id="s-task">—</div><div class="sub" id="s-taskd"></div></div>
+</div>
+<div class="hmap bleed">
+<div class="mapwrap"><div class="map"><svg id="map-svg" role="img" aria-label="Карта похода: от лагеря в декабре 2026 через переход, рычаг и развилку 2029 года к вершине 2031 года с казной 40 млн"></svg></div></div>
+<p class="maphint">Карту можно листать вбок</p>
+</div>
+</div>
+</header>
+
+<section id="path" class="band pathb">
+<div class="wrap">
+<h2 id="p-title"></h2>
+<p class="lead" id="p-lead"></p>
+<div class="hzs" id="hzs"></div>
+</div>
+</section>
+
+<section id="quests" class="band alt">
+<div class="wrap">
+<h2 id="q-title">Квесты 2027</h2>
+<p class="lead">Отмечайте сделанное: за каждое задание 100 опыта. Сначала поручения со сроком: от них зависят премия, право на подработку и разговор о должности.</p>
+<h3 class="sec3">Поручения со сроком</h3>
+<ul class="orders" id="orders"></ul>
+<div class="panel fogp"><h3>Туман на карте: чего не хватает плану</h3><ul class="fog" id="fog"></ul></div>
+<div class="qgrid" id="qlog"></div>
+</div>
+</section>
+
+<section id="forks" class="band">
+<div class="wrap">
+<h2>Развилки 2027: пять дат, когда выбираем ветку</h2>
+<p class="lead">Когда дата наступит, отметьте, какая ветка случилась: за каждое решение 250 опыта. Нажмите ещё раз, чтобы снять выбор.</p>
+<div class="forks" id="forkl"></div>
+</div>
+</section>
+
+<section id="treasury" class="band alt">
+<div class="wrap">
+<h2 id="t-title">Казна</h2>
+<p class="lead">Сколько будет в казне, если откладывать каждый месяц и вкладывать под доходность сверх инфляции. Все суммы — в деньгах 2026 года. Выберите сценарий или введите свои цифры.</p>
+<div class="tgrid">
+<div class="tctl">
+<div class="presets" role="group" aria-label="Сценарии" id="presets"></div>
+<p class="pwhat" id="pwhat"></p>
+<label class="fld" for="c-start"><span>Казна сейчас, млн ₽</span><input id="c-start" type="number" inputmode="decimal" min="0" max="500" step="0.5"></label>
+<label class="fld" for="c-m27"><span>Откладываю в 2027 году, тыс. ₽ в месяц</span><input id="c-m27" type="number" inputmode="numeric" min="0" max="3000" step="10"></label>
+<label class="fld" for="c-m28"><span>С 2028 года, тыс. ₽ в месяц</span><input id="c-m28" type="number" inputmode="numeric" min="0" max="3000" step="10"></label>
+<label class="fld" for="c-r"><span>Доходность сверх инфляции: <b id="c-rv">6%</b> в год</span><input id="c-r" type="range" min="2" max="8" step="0.5"></label>
+<button class="btn ghost" id="c-reset" type="button">Вернуть сценарий плана</button>
+</div>
+<div class="tres">
+<div class="big" id="t-big"></div>
+<div class="legend"><span><i style="background:var(--gold2)"></i>Старт и взносы</span><span><i style="background:var(--gold)"></i>Доход от вложений</span><span><i class="ln"></i>Другие сценарии</span></div>
+<div class="tfig" id="t-fig"><svg id="t-svg" role="img" aria-label="Рост казны по годам с отметками 20 и 40 млн"></svg><div class="tip" id="t-tip" hidden></div></div>
+</div>
+</div>
+<div class="tgrid2">
+<div>
+<h3>Сколько откладывать в месяц, чтобы успеть</h3>
+<div class="scroll"><table id="need"></table></div>
+<p class="note" id="need-note"></p>
+</div>
+<div>
+<h3>Что казна даёт в месяц</h3>
+<table id="passive"></table>
+<h3 class="sec3">Премия ~1 млн: куда разложить</h3>
+<div class="split" id="split" role="img" aria-label="Раскладка премии по долям"></div>
+<ul class="slist" id="slist"></ul>
+<ul class="notes" id="t-notes"></ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="skills" class="band">
+<div class="wrap">
+<h2>Дерево навыков 2027: каждый навык закрывается артефактом</h2>
+<p class="lead">Отмечайте навык, когда артефакт сдан: демо, статья или оплаченный кейс. За навык 150 опыта.</p>
+<div class="tree" id="tree"></div>
+</div>
+</section>
+
+<section id="map" class="band alt">
+<div class="wrap">
+<h2>Карта до 2031 года: пять этапов и одна развилка</h2>
+<p class="lead" id="m-lead"></p>
+<div class="stages" id="stages"></div>
+<h3 class="sec3">Прорицания: как ИИ изменит работу к 2029 году</h3>
+<div class="ai" id="ai"></div>
+</div>
+</section>
+
+<section id="threats" class="band">
+<div class="wrap">
+<h2>Угрозы: рынок давит на джунов и мидлов, вам опаснее свои ловушки</h2>
+<h3 class="sec3">Рынок</h3>
+<div class="mobs" id="mobs"></div>
+<h3 class="sec3">Союзники</h3>
+<div class="allies" id="allies"></div>
+<h3 class="sec3">Свои ловушки</h3>
+<div class="traps" id="traps"></div>
+</div>
+</section>
+
+<section id="verdict" class="band alt">
+<div class="wrap vgrid">
+<div>
+<h2 id="v-title"></h2>
+<p class="lead" id="v-lead"></p>
+<h3 class="sec3">Что поправить в плане</h3>
+<ul class="fix" id="v-fix"></ul>
+</div>
+<div>
+<h3>Что это значит для вас</h3>
+<ul class="means" id="v-means"></ul>
+</div>
+</div>
+</section>
+
+<section id="codex" class="band">
+<div class="wrap">
+<h2>Кодекс 2027 года: семь правил и стоп-сигналы</h2>
+<ol class="rules" id="rules"></ol>
+</div>
+</section>
+
+<section id="week" class="band alt">
+<div class="wrap">
+<h2 id="w-title">Неделя героя</h2>
+<p class="lead">Дисциплина держится на календаре, а не на силе воли.</p>
+<div class="wsum" id="wsum"></div>
+<ul class="sched" id="sched"></ul>
+</div>
+</section>
+
+<section id="next" class="band cta">
+<div class="wrap">
+<h2>Следующий ход</h2>
+<p class="lead">Три ближайших задания из журнала. Отметки сохраняются, поэтому этот список сам сдвигается вперёд.</p>
+<ol class="nextl" id="nextl"></ol>
+<p class="links" id="links"></p>
+</div>
+</section>
+
+<footer class="band foot">
+<div class="wrap fgrid">
+<div>
+<p id="built"></p>
+<p id="savestate">Прогресс хранится только в этом браузере.</p>
+</div>
+<div>
+<h3>Источники новых цифр</h3>
+<ul class="srcl" id="src"></ul>
+</div>
+</div>
+</footer>
+
+<script type="application/json" id="data">{"built":"2026-12-08","tasks":[{"id":"dec-1","period":"dec","text":"11.12.2026 — сдать демо прототипа рабочего проекта: замеры и отчёт по рискам","due":"2026-12-11"},{"id":"dec-2","period":"dec","text":"Письмо в HR о положении о премировании","due":"2026-12-26"},{"id":"dec-3","period":"dec","text":"Письмо руководителю: назначить дату разговора на вторую половину января","due":"2026-12-26"},{"id":"dec-4","period":"dec","text":"До 31.12.2026 — открыть ИИС-3","due":"2026-12-31"},{"id":"dec-5","period":"dec","text":"Завести журнал побед и пополнять его каждый рабочий день","due":null},{"id":"dec-6","period":"dec","text":"Выбрать нишу подработки и написать оффер на одну страницу","due":null},{"id":"dec-7","period":"dec","text":"Новогодние каникулы: 15–20 часов на демо-ассистента по документам (Python, RAG, тесты качества)","due":null},{"id":"q1-1","period":"q1","text":"До 15.01.2027 — прочитать договор и локальные акты о подработке, конфликте интересов и служебных произведениях","due":"2027-01-15"},{"id":"q1-2","period":"q1","text":"До 29.01.2027 — разговор о должности и окладе","due":"2027-01-29"},{"id":"q1-3","period":"q1","text":"До 31.01.2027 — резюме «Mobile Architect / AI» на hh.ru и Хабр Карьере; до конца марта 10 тренировочных собеседований","due":"2027-01-31"},{"id":"q1-4","period":"q1","text":"10 разговоров с собственниками и руководителями из тёплой сети: где болит и сколько это стоит","due":null},{"id":"q1-5","period":"q1","text":"Оформить самозанятость перед первой сделкой","due":null},{"id":"q1-6","period":"q1","text":"Замерить ускорение с агентами на трёх типовых задачах: на личных проектах или на рабочем проекте с разрешёнными инструментами","due":null},{"id":"q1-7","period":"q1","text":"Статья на Хабре про общую технологию, без проекта и заказчика","due":null},{"id":"q2-1","period":"q2","text":"Во II квартале — 15–20 точечных откликов: lead или архитектор мобильной платформы, архитектор внедрения GenAI. Порог — ~470 тыс. в месяц с учётом премии","due":null},{"id":"q2-2","period":"q2","text":"1–2 платных пилота по 150–300 тыс., замер до и после, разрешение клиента на публичный кейс","due":null},{"id":"q2-3","period":"q2","text":"Чек-лист безопасности LLM-ассистентов и статья по нему","due":null},{"id":"q2-4","period":"q2","text":"Если оффер принят — две недели на передачу дел, спокойно и без конфликтов","due":null},{"id":"q3-1","period":"q3","text":"На новом месте — план на 90 дней: ранняя победа, затем ИИ-ускорение команды с цифрами. Подработка — 6 часов в неделю первые 60 дней","due":null},{"id":"q3-2","period":"q3","text":"Если остались — предложить пилот ИИ на рабочем проекте через ИБ: это внутренний FDE-кейс","due":null},{"id":"q3-3","period":"q3","text":"Перевести одного клиента на поддержку за 30–80 тыс. в месяц","due":null},{"id":"q3-4","period":"q3","text":"Демо ИИ в мобильном приложении и заявка на доклад","due":null},{"id":"q4-1","period":"q4","text":"Третий клиент и пакет с фиксированной ценой; цены выше на 20–30%","due":null},{"id":"q4-2","period":"q4","text":"Доклад на митапе или конференции; за год четыре статьи","due":null},{"id":"q4-3","period":"q4","text":"Английский: проверить уровень B1","due":null},{"id":"q4-4","period":"q4","text":"15.12.2027 — годовой пересмотр и план на 2028","due":"2027-12-15"}],"chapters":[{"id":"dec","title":"Декабрь 2026","sub":"подготовка"},{"id":"q1","title":"I квартал","sub":"должность и подготовка обоих путей"},{"id":"q2","title":"II квартал","sub":"оффер и первые деньги"},{"id":"q3","title":"III квартал","sub":"закрепиться"},{"id":"q4","title":"IV квартал","sub":"масштаб и пересмотр"}],"blockers":[{"need":"Положение о премировании: условия и сроки выплаты","whom":"HR, письмом на почту","due":"2026-12-26","due_text":"26.12.2026"},{"need":"Дата разговора об оформлении роли лида и окладе","whom":"Руководитель, письмом","due":"2026-12-26","due_text":"назначить до 26.12.2026, провести до 29.01.2027"},{"need":"Пункты о совместительстве, конфликте интересов, служебных произведениях и коммерческой тайне","whom":"Свой экземпляр трудового договора и локальные акты; при неясности — кадры или комплаенс","due":"2027-01-15","due_text":"15.01.2027, до первой подработки"},{"need":"Обязанности на рабочем проекте и бюджет на повышение","whom":"Руководитель проекта","due":"2027-01-22","due_text":"22.01.2027"},{"need":"Резюме Mobile / AI Architect на hh.ru и Хабр Карьере, с почтой и вузом","whom":"Сам","due":"2027-01-31","due_text":"31.01.2027"}],"missing":[{"h":"Расходы семьи в месяц","t":"от них зависит, сколько из ~5 млн дохода 2027 года реально уйдёт в казну"},{"h":"Из чего состоят 10 млн","t":"вклады, ИИС, брокерский счёт; жильё, в котором живёте, в казну не считать"},{"h":"Премия ~1 млн","t":"до или после НДФЛ"},{"h":"Свободные часы в неделю","t":"сверх основной работы, чтобы лимит 10 часов был реальным"},{"h":"Письмо руководителю","t":"ушло ли и на какую дату назначен разговор"}],"gates":[{"id":"g-0129","date":"2027-01-29","question":"Дали повышение и должность лида?","yes":"Остаёмся и растём в роли лида","no":"Ищем оффер от порога точечно, без спешки"},{"id":"g-0331","date":"2027-03-31","question":"Премия выплачена?","yes":"Подработка до 10 часов в неделю","no":"Выяснить причину письменно"},{"id":"g-0531","date":"2027-05-31","question":"Есть оффер от ~470 тыс. в месяц с учётом премии?","yes":"Переход, две недели на передачу дел","no":"Остаёмся, растим подработку, следующий выход на рынок в сентябре"},{"id":"g-0930","date":"2027-09-30","question":"Два платящих клиента и ставка от 4 тыс. ₽ в час?","yes":"Упаковать продукт, поднять цены","no":"Сменить канал или отрасль; ещё квартал без клиентов — свернуть"},{"id":"g-1215","date":"2027-12-15","question":"Годовой пересмотр: сценарий ИИ, рынок, KPI","yes":"План на 2028","no":null}],"skills":[{"id":"sk1","title":"Агентная разработка","detail":"Постановка задач агентам, ревью, тесты","why":"Ускорение в 2–3 раза и цифры для резюме","artifact":"Замер на трёх типовых задачах: время до и после","when":"I кв","gem":"I"},{"id":"sk2","title":"Python и стек LLM","detail":"RAG, вызов инструментов, MCP, оценка качества (RAGAS, DeepEval)","why":"Python требуют в 66% вакансий FDE; без оценки качества бизнес не доверяет","artifact":"Демо-ассистент по документам с набором тестов качества","when":"I кв","gem":"I"},{"id":"sk3","title":"Деньги и продажи","detail":"Интервью с бизнесом, расчёт окупаемости, КП, договор","why":"Без этого FDE не бывает","artifact":"Шаблон КП и калькулятор окупаемости","when":"I–II кв","gem":"I–II"},{"id":"sk4","title":"Системный дизайн и собеседования","detail":"","why":"Переход","artifact":"10 тренировочных собеседований","when":"I–II кв","gem":"I–II"},{"id":"sk5","title":"Закрытый контур","detail":"Открытые модели на своём сервере, vLLM или Ollama, российские облачные модели","why":"Основа ниши и отличие от конкурентов","artifact":"Инструкция «ассистент в закрытом контуре за 2 недели» и демо на арендованном GPU","when":"II кв","gem":"II"},{"id":"sk6","title":"Безопасность LLM","detail":"Prompt injection, права доступа в RAG, утечки, 152-ФЗ","why":"Ваше главное отличие","artifact":"Чек-лист и статья на Хабре","when":"II кв","gem":"II"},{"id":"sk7","title":"ИИ в мобильных","detail":"Модели на устройстве, голос, ассистент внутри приложения","why":"Мост от вашей базы к ИИ, редкая связка","artifact":"Демо на Android и доклад","when":"III кв","gem":"III"},{"id":"sk8","title":"Английский","detail":"","why":"Глобальный рынок после 2029","artifact":"B1 к концу 2027, 3 раза по 30 минут в неделю","when":"весь год","gem":"год"}],"branches":[{"id":"craft","name":"Мастерство","what":"То, за что платят архитектору с ИИ","skills":["sk1","sk2","sk4","sk5","sk6","sk7"]},{"id":"trade","name":"Своё дело","what":"Продать результат и вырастить второй доход","skills":["sk3"]},{"id":"world","name":"Выход в мир","what":"Язык и видимость: статьи, доклады, зарубежный рынок","skills":["sk8"]}],"world_extra":[{"name":"Видимость","q":"IV кв","gem":"IV","text":"Четыре статьи и один доклад за 2027 год, только про общие технологии"},{"name":"Английский B2","q":"после 2029","gem":"2029+","text":"Только если на развилке выберете зарубежный найм","locked":true}],"offers":[{"name":"Диагностика","what":"Две встречи и отчёт с расчётом окупаемости: где ИИ сэкономит 20+ часов в неделю","low":30,"high":50,"unit":"тыс. ₽"},{"name":"Пилот","what":"Один процесс за 3–4 недели, замер до и после","low":150,"high":300,"unit":"тыс. ₽"},{"name":"Внедрение","what":"Интеграция в CRM, 1С или документооборот","low":300,"high":800,"unit":"тыс. ₽"},{"name":"Поддержка","what":"Поддержка и развитие","low":30,"high":80,"unit":"тыс. ₽ в месяц"}],"niche":{"niche":"ИИ-ассистент по документам в закрытом контуре: юристы, клиники, производство, девелоперы","why":"Безопасность, 152-ФЗ, архитектура"},"noteach":["обучение моделей с нуля и глубокую ML-математику (это другой трек)","новый фреймворк каждую неделю","курсы без артефакта"],"horizon":[{"id":"h2027","period":"2027","title":"Переход","main":"Премия, должность или оффер от ~470 тыс. в месяц с учётом премии","side":"Подработка: 3 клиента и 0,6–1 млн за год"},{"id":"h2028","period":"2028","title":"Рычаг","main":"Архитектор или AI-лид, цель от 500 тыс.; публичные кейсы и доклады","side":"Подработка 2–3 млн в год: пакеты, поддержка, ИП"},{"id":"h2029","period":"2029","title":"Развилка","main":"Своё дело, если 6 месяцев подряд: подработка ≥ 50% зарплаты, капитал от 30 млн, 5+ постоянных клиентов","side":"Если в 2028 сработают два сигнала сценария «агенты делают почти всё», развилка на год раньше"},{"id":"h-own","period":"2030–2031","title":"Своё дело","main":"Студия внедрения ИИ в одной отрасли или свой продукт","side":"Доход не ниже зарплаты"},{"id":"h-principal","period":"2030–2031","title":"Principal или архитектор","main":"Топ-компания в РФ или зарубежный найм при английском B2","side":"Подработка — второй доход"},{"id":"h2031","period":"2031","title":"Цель","main":"Капитал ~40 млн в деньгах 2026 и доход не ниже нынешнего","side":"Свобода: никто не считает часы; игра или «миры» как своё дело"}],"ai":[{"name":"Быстрые модели, медленные компании","prob":60,"what":"Модели растут, но в РФ внедрение тормозят ИБ, данные, санкции и бюджеты. Растёт спрос на тех, кто доводит ИИ до результата","todo":"Этот план без изменений"},{"name":"Агенты делают почти всю разработку к 2029","prob":25,"what":"Команды сжимаются в разы. Остаются владельцы систем, продуктов и клиентов, доходы расслаиваются","todo":"Раньше уходить в своё: клиенты, продукт, капитал, низкие постоянные расходы"},{"name":"Плато","prob":15,"what":"ИИ — сильный инструмент, классическая карьера архитектора работает","todo":"План работает, ИИ-навыки дают надбавку"}],"facts":{"agents_pr":{"prefix":"> ","value":40,"unit":"%","label":"пул-реквестов на GitHub начинают агенты (сентябрь 2026; в марте — 17%)","source":"GitHub Octoverse 2026 через tproger"},"fde":{"prefix":"+","value":1000,"unit":"%","label":"вакансий FDE в мире за январь–август 2026 к 2025 году, с лишним; медиана — выше $188 тыс. в год","source":"Lightcast через Fortune"},"smb":{"prefix":"","value":53,"unit":"%","label":"предпринимателей применяют нейросети (годом ранее — 17%)","source":"Sostav, исследование ПСБ и «Опоры России»"}},"market":[{"id":"crowd","name":"Толпа у ворот","fig":"32,6","unit":"резюме на одну IT-вакансию","text":"В ноябре 2026 года, год назад было 19,6. Активных IT-вакансий на 34% меньше, чем годом раньше.","beat":"Не идти в общий поток: 15–20 адресных откликов через знакомых и рекрутеров, уходить только с оффером от порога.","src":"hh"},{"id":"winter","name":"Зима вакансий","fig":"−56%","unit":"вакансий на Хабр Карьере за I полугодие 2026","text":"Направление ИИ просело меньше всех, на 27%. Зарплаты в IT растут медленнее инфляции, прибавляют только middle и senior.","beat":"Держаться за стабильную работу, выходить на рынок точечно, а не уходить в пустоту.","src":"habr"},{"id":"squeeze","name":"Сжатие середины","fig":"10–11%","unit":"доля вакансий для джунов в IT, по рынку 37–38%","text":"На ЦИПР бизнес сказал прямо: «не только джуны будут не нужны, скорее всего и миддлы». Нужны архитекторы, которые проектируют системы, и люди с навыками ИИ.","beat":"Быть архитектором с ИИ и показывать цифры: замер ускорения с агентами на трёх задачах.","src":"cipr"},{"id":"agents","name":"Рой агентов","fact":"agents_pr","text":"Длина задач, которые агенты решают в половине случаев, удваивается каждые 3,6 месяца (METR, 20.11.2026).","beat":"Владеть системой, клиентом и результатом, а не строками кода. Учить агентную разработку в I квартале.","src":null}],"allies":[{"fig":"×2","text":"вакансий для специалистов по нейросетям за 2025 год; ML- и AI-инженерам предлагают 180–345 тыс. в месяц","src":"ai_jobs"},{"fact":"smb"},{"fact":"fde"},{"fig":"senior + ИИ","text":"SuperJob ждёт, что спрос останется на senior-специалистов с отраслевой экспертизой и навыками ИИ","src":"habr"}],"risks":[{"risk":"Подработка в рабочее время на полной удалёнке","level":"Высокий","why":"","rule":"Ни минуты с 9 до 18, ни одного созвона с клиентом в рабочие часы"},{"risk":"Рабочий ноутбук, почта, VPN, аккаунты","level":"Высокий","why":"нарушение правил работодателя","rule":"Отдельный личный ноутбук и аккаунты"},{"risk":"Просадка на основной работе перед премией","level":"Высокий","why":"премия может зависеть от оценки руководителя","rule":"До выплаты — не больше 6 часов в неделю и без жёстких сроков"},{"risk":"Выгорание: лид проекта, поиск работы и клиенты разом","level":"Высокий","why":null,"rule":"Лимит 10 часов в неделю, сон от 7 часов"},{"risk":"Клиент из отрасли работодателя, его подрядчик или конкурент","level":"Средний","why":null,"rule":"Таких клиентов не брать"},{"risk":"Публикации про рабочий проект или работодателя","level":"Средний","why":null,"rule":"Только общие технологии, без проекта и заказчика"}],"verdict":{"title":"Вектор тот же: архитектор, который внедряет ИИ. Тактика осторожнее","lead":"Рынок за 2026 год остыл, но сжимается низ и середина, а архитекторы с ИИ остаются в цене. Поэтому цель прежняя, а путь другой: сначала закрепить должность и доход на нынешнем месте, переходить только с сильным оффером, а подработку растить как второй доход и главный рычаг к 40 млн.","means":[{"h":"Ваш опыт в защищённой зоне.","t":"Лид мобильной разработки, архитектура и ИИ — это уровень, который рынок продолжает покупать. Под ударом джуны и мидлы, а не вы."},{"h":"База 2027 года — нынешнее место.","t":"В январе оформить роль лида с повышением, весной получить премию. Это самые надёжные деньги года, и в расчёте казны переход не нужен до 2028."},{"h":"Переход — только точечно.","t":"Когда на IT-вакансию больше 30 резюме, массовые отклики не работают. Адресно, через знакомых, и только с оффером от ~470 тыс. в месяц с учётом премии."},{"h":"Подработка — главный рычаг к 40 млн.","t":"Без роста дохода и подработки 40 млн будут только к 2034–2035 году, с ними — к 2032. Ниша прежняя: ассистенты по документам в закрытом контуре."},{"h":"Курсы по нейросетям — да, но практические.","t":"RAG с оценкой качества, агенты, закрытый контур, безопасность LLM. Каждый курс заканчивается демо или статьёй за 30 дней. В ML-инженеры не идти: им предлагают 180–345 тыс., меньше, чем вы получаете сейчас."},{"h":"Английский — фоном, не главным.","t":"3 раза по 30 минут в неделю до B1 к концу 2027. Окупится он при зарубежном найме после 2029; на рынке РФ узкое место — кейсы с цифрами, а не язык."}],"fix":["Старт казны — 10 млн, а не 20 млн из сводки: таблицы капитала в плане и в дашборде пересчитать.","Условие развилки 2029 года «капитал от 30 млн» при старте с 10 млн выполнимо не раньше 2030. Предлагаю порог 20 млн, остальные условия оставить."]},"rules":["Премия на первом месте: до выплаты никаких рисков на основной работе.","Подработка только в личное время, на личной технике и без клиентов из отрасли работодателя.","Одна ниша на год: ИИ-ассистенты в закрытом контуре для компаний с чувствительными данными.","Каждый навык закрывается артефактом за 30 дней: демо, статья или оплаченный кейс.","Уходить только с оффером на руках и от ~470 тыс. в месяц с учётом премии.","Капитал не трогать ради бизнеса: венчурный лимит 1 млн в год.","Решения о карьере — только в точках пересмотра."],"stop":{"items":["замечания по основной работе","две недели недосыпа","ставка ниже 3 тыс. ₽ в час после двух проектов"],"then":"Любой из них — режем подработку вдвое на месяц."},"week":[{"when":"Пн–Пт 09:00–18:00","what":"Только основная работа, ни минуты подработки","hours":null,"kind":"work"},{"when":"Пн–Пт 17:45","what":"5 минут журнала побед: что сделал, результат, цифры","hours":0.5,"kind":"growth"},{"when":"Вт и Чт 19:30–21:30","what":"Подработка или учёба","hours":4,"kind":"side"},{"when":"Сб 10:00–14:00","what":"Глубокий блок: демо, пилот, статья","hours":4,"kind":"side"},{"when":"Пн, Ср, Пт 21:00–21:30","what":"Английский","hours":1.5,"kind":"growth"},{"when":"Вс, 30 минут","what":"Обзор недели: KPI, три приоритета, блоки в календаре","hours":0.5,"kind":"growth"},{"when":"3 раза в неделю","what":"Тренировка 45–60 минут","hours":3,"kind":"health"},{"when":"Каждый день 23:00","what":"Экраны выключены, сон от 7 часов","hours":null,"kind":"health"}],"bonus_split":[{"part":"В капитал","share":60},{"part":"В подушку","share":20},{"part":"На подработку: ноутбук, облако, сайт, юрист","share":10},{"part":"На семью и здоровье","share":10}],"key":{"income_now":388,"threshold":470,"save_month":200,"iis_limit":400,"venture":1},"fin_facts":{"rate":14,"infl":7.26},"finance":{"presets":[{"id":"stay","short":"Остаюсь","name":"Остаюсь","m27":200,"m28":200,"what":"Доход прежний, откладывать 200 тыс. в месяц, как в плане"},{"id":"grow","short":"Рост","name":"Рост дохода","m27":200,"m28":300,"what":"С 2028 доход от ~470 тыс.: повышение или переход; откладывать 300 тыс."},{"id":"side","short":"Подработка","name":"Рост и подработка","m27":250,"m28":400,"what":"Плюс подработка: ~0,6 млн за 2027 и около половины от 2–3 млн в год с 2028 — в казну"},{"id":"all5","short":"Все 5 млн","name":"Все 5 млн в казну","m27":417,"m28":200,"what":"Весь доход 2027 года в казну — только если семья живёт на другие деньги"}],"default":{"start":10,"m27":250,"m28":400,"r":6,"preset":"side"}},"sources":{"hh":{"name":"hh.ru через Digital Report, 04.12.2026","url":"https://digital-report.ru/headhunter-naschital-32-6-rezyume-na-it-vakansiyu-v-rossii/"},"habr":{"name":"Хабр Карьера и SuperJob через «Коммерсантъ» (Финансы Mail), 10.07.2026","url":"https://finance.mail.ru/article/iskod-kadrov-69217148/"},"cipr":{"name":"ЦИПР-2026 через «Эксперт», 19.05.2026","url":"https://expert.ru/cipr/biznes-dopustil-ischeznovenie-dzhunov-i-middlov-na-rossiyskom-it-rynke"},"ai_jobs":{"name":"hh.ru через Sostav и «Ведомости», 28.01.2026","url":"https://www.sostav.ru/publication/kompanii-aktivnee-ishchut-spetsialistov-po-rabote-s-nejrosetyami-81287.html"},"rate":{"name":"РБК Инвестиции, 05.12.2026","url":"https://www.rbc.ru/quote/05/12/2026/6b1142bcd98e9c989270d2ca"},"infl":{"name":"Минэкономразвития через «Эксперт», 02.12.2026","url":"https://expert.ru/news/godovaya-inflyatsiya-v-rossii-uskorilas-do-726"}},"links":[{"t":"Репозиторий на GitHub","u":"https://github.com/pavelKostyukov/vedmak"}],"xp":{"quest":100,"gate":250,"skill":150,"per_level":500},"map_short":{"h2027":"Переход","h2028":"Рычаг","h2029":"Развилка","h-own":"Своё дело","h-principal":"Principal","h2031":"Цель: 40 млн"},"path":{"title":"Путь на 1, 3 и 5 лет после пересмотра","lead":"Направление прежнее: архитектор, который внедряет ИИ. Поменялись тактика и сроки по деньгам: казна стартует с 10 млн, а не с 20, а на одну IT-вакансию уже 32,6 резюме. Поэтому база 2027 года — нынешнее место, а главный рычаг к 40 млн — рост дохода и подработка. Казна в карточках считается калькулятором из раздела «Казна» и меняется вместе с ним.","stages":[{"id":"y1","n":"1 год","years":"2027","end":2027,"title":"Закрепиться лидом и поднять доход","role":"Лид мобильной разработки, который внедряет ИИ. Роль лида оформлена в должности: на нынешнем месте или у нового работодателя.","income":"Сейчас ~388 тыс. в месяц на руки с премией. Цель года — от ~470 тыс.: повышение или оффер. Подработка — 3 клиента и 0,6–1 млн за год.","skills":["Агентная разработка с замером ускорения","RAG с оценкой качества и закрытый контур","Безопасность LLM и ИИ в мобильных приложениях","Продажи: окупаемость, КП, договор","Английский фоном до B1"],"gate_h":"Условие, чтобы идти дальше","gate":"К пересмотру 15.12.2027: должность лида с повышением или работа от ~470 тыс.; 2 платящих клиента со ставкой от 4 тыс. ₽ в час; в казну уходит от 200 тыс. в месяц.","changed":"Переход стал опцией, а не планом: база года — нынешнее место, переход только с оффером от ~470 тыс., рынок проверяется точечно."},{"id":"y3","n":"3 года","years":"2028–2029","end":2029,"title":"Архитектор с ИИ и развилка","role":"Архитектор или AI-лид: отвечает за ИИ-систему целиком и за результат для бизнеса. Публичные кейсы и доклады.","income":"От 500 тыс. в месяц в найме и подработка 2–3 млн в год: пакеты, поддержка, ИП.","skills":["Архитектура ИИ-систем в проде: агенты, качество, стоимость","Экспертиза одной ниши: документы в закрытом контуре","Пакеты с фиксированной ценой и поддержка клиентов","Статьи, доклады, публичные кейсы","Английский B2 — только для зарубежного найма"],"gate_h":"Развилка в конце 2029 года","gate":"Своё дело — если 6 месяцев подряд подработка даёт от половины зарплаты, есть 5+ постоянных клиентов и казна от 20 млн. Иначе — Principal или архитектор, подработка остаётся вторым доходом.","changed":"Было: казна от 30 млн как условие развилки. Стало: порог 20 млн, потому что при старте с {start} млн до 30 млн казна дойдёт только в {r30}."},{"id":"y5","n":"5 лет","years":"2030–2031","end":2031,"title":"Свобода: своё дело или Principal","role":"Своё дело: студия внедрения ИИ в одной отрасли или свой продукт. Или Principal в сильной компании; зарубежный найм — при английском B2.","income":"Не ниже нынешнего, но без чужого графика. Казна к концу 2031 года сможет добавлять {p31} в месяц, если тратить 4–6% в год.","skills":["Своё дело: продукт, продажи, небольшая команда","Principal: архитектура на уровне нескольких команд","Казна: снимать не больше 4–6% в год"],"gate_h":"Финиш","gate":"Казна ~40 млн и доход не ниже нынешнего. Казну ради бизнеса не трогать: на своё дело — до 1 млн в год.","changed":"Было: 40 млн к концу 2031 года от старта в 20 млн. Стало: при старте с {start} млн 40 млн будут в {r40}, а {altname} — в {alt40}."}]}}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nf1 = new Intl.NumberFormat('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const nfr = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
+const nf0 = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
+const MON = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+const MON_G = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+const MON_P = ['январе', 'феврале', 'марте', 'апреле', 'мае', 'июне', 'июле', 'августе', 'сентябре', 'октябре', 'ноябре', 'декабре'];
+const MON_S = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+const plural = (n, one, few, many) => { const a = Math.abs(n) % 100, b = a % 10; return a > 10 && a < 20 ? many : b > 1 && b < 5 ? few : b === 1 ? one : many; };
+const now = new Date();
+const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const pd = (s) => { const p = String(s).split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); };
+const daysTo = (s) => Math.round((pd(s) - today) / 864e5);
+const dayWord = (n) => n + ' ' + plural(n, 'день', 'дня', 'дней');
+const whenTxt = (s) => { const n = daysTo(s); return n > 1 ? 'через ' + dayWord(n) : n === 1 ? 'завтра' : n === 0 ? 'сегодня' : 'срок прошёл'; };
+const dlong = (s) => { const d = pd(s); return d.getDate() + ' ' + MON_G[d.getMonth()]; };
+const dfull = (s) => { const d = pd(s); return d.getDate() + ' ' + MON_G[d.getMonth()] + ' ' + d.getFullYear(); };
+const hrs = (h) => nfr.format(h) + ' ' + (Number.isInteger(h) ? plural(h, 'час', 'часа', 'часов') : 'часа');
+const mln = (x) => nf1.format(x) + ' млн';
+const srcLink = (k) => { const s = D.sources[k]; return s ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>' : ''; };
+
+/* ---------- состояние: отметки, ветки, калькулятор ---------- */
+const LS = 'career-plan-2027:journal';
+const S = { q: {}, g: {}, s: {}, calc: null };
+try { const o = JSON.parse(localStorage.getItem(LS) || '{}'); for (const k of ['q', 'g', 's']) if (o[k] && typeof o[k] === 'object') S[k] = o[k]; if (o.calc && typeof o.calc === 'object') S.calc = o.calc; } catch (e) { /* без хранилища */ }
+const saveLocal = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { /* без хранилища */ } };
+let R = null;
+const pending = new Map();
+let busy = false;
+const SAVE_TXT = { local: 'Прогресс хранится только в этом браузере.', wait: 'Подключаю сохранение в Claude…', on: 'Прогресс сохраняется в вашем аккаунте Claude: отметки видны только вам.', off: 'Сохранить в Claude не удалось: отметки пока только в этом браузере.' };
+const setSave = (k) => { $('#savestate').textContent = SAVE_TXT[k]; };
+async function flush() {
+  busy = true;
+  while (pending.size) {
+    const [key, val] = pending.entries().next().value;
+    pending.delete(key);
+    try {
+      const ref = R.col.doc(key.replace(':', '-'));
+      if (val == null || val === false) await ref.delete(); else await ref.set({ k: key, v: val, at: Date.now() });
+    } catch (e) { console.warn('save', e); setSave('off'); }
+  }
+  busy = false;
+}
+const push = (key, val) => { if (!R) return; pending.set(key, val); if (!busy) flush(); };
+let calcTimer = null;
+const pushCalc = () => { clearTimeout(calcTimer); calcTimer = setTimeout(() => push('calc:main', S.calc), 900); };
+async function connect() {
+  const c = window.claude;
+  if (!c || typeof c.use !== 'function') return;
+  setSave('wait');
+  let db = null, user = null;
+  try { [db, user] = await Promise.all([c.use('db'), c.use('user')]); } catch (e) { db = null; }
+  if (!db || !user) { setSave('local'); return; }
+  try {
+    const uid = await user.id();
+    const col = db.collection('data/users/' + uid);
+    const snap = await Promise.race([col.get(), new Promise((res, rej) => setTimeout(() => rej(new Error('timeout')), 10000))]);
+    if (snap.metadata && snap.metadata.fromCache && !snap.docs.length) { setSave('local'); return; }
+    const next = { q: {}, g: {}, s: {} };
+    let calc = null;
+    for (const d of snap.docs) {
+      const v = d.data() || {};
+      if (typeof v.k !== 'string') continue;
+      const i = v.k.indexOf(':'), kind = v.k.slice(0, i), id = v.k.slice(i + 1);
+      if (kind === 'calc') calc = v.v; else if (next[kind] && v.v != null && v.v !== false) next[kind][id] = v.v;
+    }
+    S.q = next.q; S.g = next.g; S.s = next.s;
+    if (calc && typeof calc === 'object') S.calc = Object.assign({}, calc);
+    saveLocal();
+    R = { col };
+    setSave('on');
+    fillInputs(); update();
+  } catch (e) { console.warn('db', e); setSave('local'); }
+}
+
+/* ---------- казна ---------- */
+const PRE = D.finance.presets;
+const DEF = D.finance.default;
+function cur() {
+  const c = Object.assign({}, DEF, S.calc || {});
+  for (const k of ['start', 'm27', 'm28', 'r']) { c[k] = Number(c[k]); if (!isFinite(c[k]) || c[k] < 0) c[k] = DEF[k]; }
+  c.r = Math.min(8, Math.max(2, c.r));
+  return c;
+}
+function sim(c) {
+  const m = Math.pow(1 + c.r / 100, 1 / 12) - 1;
+  let cap = c.start, inv = c.start;
+  const pts = [{ t: 2027, cap, inv, y: 2026, k: 12 }];
+  let r20 = cap >= 20 ? { y: 2026, k: 12 } : null, r30 = cap >= 30 ? { y: 2026, k: 12 } : null, r40 = cap >= 40 ? { y: 2026, k: 12 } : null;
+  for (let y = 2027; y <= 2045; y++) for (let k = 1; k <= 12; k++) {
+    const s = (y === 2027 ? c.m27 : c.m28) / 1000;
+    cap = cap * (1 + m) + s; inv += s;
+    pts.push({ t: y + k / 12, cap, inv, y, k });
+    if (!r20 && cap >= 20) r20 = { y, k };
+    if (!r30 && cap >= 30) r30 = { y, k };
+    if (!r40 && cap >= 40) r40 = { y, k };
+  }
+  const at = (y) => pts.find((p) => p.y === y && p.k === 12);
+  return { pts, r20, r30, r40, at };
+}
+const reachP = (r) => r ? MON_P[r.k - 1] + ' ' + r.y : 'позже 2045 года';
+const need = (start, target, Y, r) => { const m = Math.pow(1 + r / 100, 1 / 12) - 1, n = 12 * (Y - 2026); return Math.max(0, (target - start * Math.pow(1 + m, n)) / ((Math.pow(1 + m, n) - 1) / m) * 1000); };
+const presetOf = (c) => PRE.find((p) => p.m27 === c.m27 && p.m28 === c.m28) || null;
+const pas = (v) => nf0.format(v * 1000 * 0.04 / 12) + '–' + nf0.format(v * 1000 * 0.06 / 12) + ' тыс.';
+const fillT = (t, v) => String(t).replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+
+/* ---------- построение разделов (один раз) ---------- */
+const TASKS = D.tasks, GATES = D.gates, SKILLS = D.skills;
+function buildQuests() {
+  $('#q-title').textContent = 'Квесты 2027: ' + TASKS.length + ' ' + plural(TASKS.length, 'задание', 'задания', 'заданий') + ' в ' + D.chapters.length + ' главах';
+  $('#orders').innerHTML = D.blockers.map((b) => '<li><b>' + esc(b.need) + '</b><span class="who">' + esc(b.whom) + '</span><span class="row"><span class="chip" data-due="' + esc(b.due) + '"></span>' + esc(b.due_text) + '</span></li>').join('');
+  $('#fog').innerHTML = D.missing.map((m) => '<li><b>' + esc(m.h) + '</b>: ' + esc(m.t) + '</li>').join('');
+  const chap = (ch) => {
+    const items = TASKS.filter((t) => t.period === ch.id);
+    return '<div class="chap"><div class="chead"><h3>' + esc(ch.title) + ' <span>' + esc(ch.sub) + '</span></h3><b class="cnt" data-cnt="' + esc(ch.id) + '"></b></div><ul class="ql">' +
+      items.map((t) => '<li><label class="chk" data-row="' + esc(t.id) + '"><input class="box" type="checkbox" id="q-' + esc(t.id) + '" data-q="' + esc(t.id) + '"><span class="t">' + esc(t.text) + '</span><span class="meta"><span class="xp">+' + D.xp.quest + '</span>' + (t.due ? '<span class="chip" data-due="' + esc(t.due) + '"></span>' : '') + '</span></label></li>').join('') + '</ul></div>';
+  };
+  const half = TASKS.length / 2, colA = [];
+  let n = 0;
+  for (const ch of D.chapters) { if (n >= half) break; colA.push(ch); n += TASKS.filter((t) => t.period === ch.id).length; }
+  const colB = D.chapters.filter((ch) => !colA.includes(ch));
+  $('#qlog').innerHTML = '<div>' + colA.map(chap).join('') + '</div><div>' + colB.map(chap).join('') + '</div>';
+}
+function buildForks() {
+  $('#forkl').innerHTML = GATES.map((g) => '<article class="fork" data-fork="' + esc(g.id) + '"><div class="dd"><div class="d">' + esc(dlong(g.date)) + '</div><div class="w" data-when="' + esc(g.date) + '"></div></div><p class="qq">' + esc(g.question) + '</p><div class="opts">' +
+    '<button type="button" class="opt" data-g="' + esc(g.id) + '" data-v="yes" aria-pressed="false"><b>' + (g.no ? 'Да' : 'Сделано') + '</b>' + esc(g.yes) + '</button>' +
+    (g.no ? '<button type="button" class="opt" data-g="' + esc(g.id) + '" data-v="no" aria-pressed="false"><b>Нет</b>' + esc(g.no) + '</button>' : '') + '</div></article>').join('');
+}
+function buildTreasury() {
+  $('#presets').innerHTML = PRE.map((p) => '<button type="button" class="btn" data-preset="' + esc(p.id) + '" aria-pressed="false">' + esc(p.name) + '</button>').join('');
+  const sp = D.bonus_split, cols = ['var(--gold)', 'var(--gold2)', 'var(--ember)', 'var(--moss)'];
+  $('#split').innerHTML = sp.map((r, i) => '<span style="width:' + r.share + '%;background:' + cols[i % 4] + '"></span>').join('');
+  $('#slist').innerHTML = sp.map((r, i) => '<li><i style="background:' + cols[i % 4] + '"></i>' + esc(r.part) + ' — <b class="nw">' + r.share + '%</b></li>').join('');
+  const K = D.key, F = D.fin_facts;
+  $('#t-notes').innerHTML = [
+    'Сейчас ключевая ставка ' + nfr.format(F.rate) + '% при годовой инфляции ' + String(F.infl).replace('.', ',') + '%, то есть около ' + nf1.format(F.rate - F.infl) + '% сверх инфляции (' + srcLink('rate') + '; ' + srcLink('infl') + '). ЦБ ведёт ставку вниз, поэтому в плане 6%, а осторожно — 4%.',
+    '«Ещё 5 млн в 2027 году» — это весь доход на руки: ' + K.income_now + ' тыс. × 12 ≈ ' + nf1.format(K.income_now * 12 / 1000) + ' млн с премией. В казну уйдёт то, что останется после расходов семьи; в плане это ' + nf1.format(K.save_month * 12 / 1000) + ' млн (' + K.save_month + ' тыс. в месяц).',
+    'До 31 декабря 2026 года открыть ИИС-3: взносы до ' + K.iis_limit + ' тыс. ₽ в год дают вычет НДФЛ.',
+    'Венчурный лимит на своё дело — до ' + K.venture + ' млн в год. Казну ради бизнеса не трогать, кредиты под бизнес не брать.',
+  ].map((t) => '<li>' + t + '</li>').join('');
+}
+function buildSkills() {
+  const byId = Object.fromEntries(SKILLS.map((s) => [s.id, s]));
+  const node = (s) => '<li class="node" data-node="' + esc(s.id) + '"><div class="gem"><span>' + esc(s.gem) + '</span></div><div><h4>' + esc(s.title) + ' <span class="wq">' + esc(s.when) + '</span></h4>' + (s.detail ? '<p>' + esc(s.detail) + '</p>' : '') + '<p class="art">Сдать: ' + esc(s.artifact) + '</p><p>Зачем: ' + esc(s.why) + '</p><label><input class="box" type="checkbox" id="s-' + esc(s.id) + '" data-s="' + esc(s.id) + '">Освоено <span class="xp">+' + D.xp.skill + '</span></label></div></li>';
+  const extra = (x) => '<li class="node' + (x.locked ? ' locked' : '') + '"><div class="gem"><span>' + esc(x.gem) + '</span></div><div><h4>' + esc(x.name) + ' <span class="wq">' + esc(x.q) + '</span></h4><p>' + esc(x.text) + '</p></div></li>';
+  const html = D.branches.map((b) => {
+    let h = '<div class="branch"><h3>' + esc(b.name) + ' <span data-bcnt="' + esc(b.id) + '"></span></h3><p class="bw">' + esc(b.what) + '</p><ul class="nodes">' + b.skills.map((id) => node(byId[id])).join('') + (b.id === 'world' ? D.world_extra.map(extra).join('') : '') + '</ul>';
+    if (b.id === 'trade') {
+      h += '<div class="panel"><h4>Лестница предложений</h4><ul class="ladder">' + D.offers.map((o) => '<li><b>' + esc(o.name) + '</b><b class="nw">' + esc(o.low) + '–' + esc(o.high) + ' ' + esc(o.unit) + '</b><span>' + esc(o.what) + '</span></li>').join('') + '</ul></div>';
+      h += '<div class="panel"><h4>Ниша на 2027 год</h4><p>' + esc(D.niche.niche) + '. ' + esc(D.niche.why) + '.</p></div>';
+    }
+    if (b.id === 'world') h += '<div class="panel forbid"><h4>Не учить в 2027 году</h4><ul>' + D.noteach.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul></div>';
+    return h + '</div>';
+  });
+  $('#tree').innerHTML = html[0] + '<div class="bcol">' + html.slice(1).join('') + '</div>';
+}
+function buildMapSection() {
+  const H = Object.fromEntries(D.horizon.map((h) => [h.id, h]));
+  const card = (h, yr) => '<article class="stage"><div class="p">' + esc(h.period) + '</div><h4>' + esc(h.title) + '</h4><p class="m">' + esc(h.main) + '</p><p>' + esc(h.side) + '</p>' + (h.id === 'h2029' ? '<p class="warn" id="m-warn"></p>' : '') + (yr ? '<p class="cap" data-capyr="' + yr + '"></p>' : '') + '</article>';
+  $('#stages').innerHTML = card(H.h2027, 2027) + card(H.h2028, 2028) + card(H.h2029, 2029) + '<div class="duo">' + card(H['h-own']) + card(H['h-principal']) + '</div>' + card(H.h2031, 2031);
+  $('#ai').innerHTML = D.ai.map((a) => '<div class="airow"><div><h4>' + esc(a.name) + '<span>' + a.prob + '%</span></h4><div class="bar"><i style="width:' + a.prob + '%"></i></div></div><div><p>' + esc(a.what) + '</p><p><b>Что делать:</b> ' + esc(a.todo) + '</p></div></div>').join('');
+}
+function buildThreats() {
+  const fact = (id) => D.facts[id];
+  $('#mobs').innerHTML = D.market.map((m) => {
+    const f = m.fact ? fact(m.fact) : null;
+    const fig = f ? f.prefix + nfr.format(f.value) + (f.unit === '%' ? '%' : ' ' + f.unit) : m.fig;
+    const unit = f ? f.label : m.unit;
+    const src = f ? esc(f.source) : srcLink(m.src);
+    return '<article class="mob"><h4>' + esc(m.name) + '</h4><div class="mf">' + esc(fig) + '</div><div class="mu">' + esc(unit) + '</div><p>' + esc(m.text) + '</p><p class="beat"><b>Как победить:</b> ' + esc(m.beat) + '</p><p class="src">' + src + '</p></article>';
+  }).join('');
+  $('#allies').innerHTML = D.allies.map((a) => {
+    const f = a.fact ? fact(a.fact) : null;
+    const fig = f ? f.prefix + nf0.format(f.value) + (f.unit === '%' ? '%' : ' ' + f.unit) : a.fig;
+    return '<article class="mob ally"><div class="mf">' + esc(fig) + '</div><p class="mu">' + esc(f ? f.label : a.text) + '</p><p class="src">' + (f ? esc(f.source) : srcLink(a.src)) + '</p></article>';
+  }).join('');
+  $('#traps').innerHTML = D.risks.map((r) => { const n = r.level === 'Высокий' ? 3 : 2; return '<article class="mob"><h4>' + esc(r.risk) + '</h4><p><span class="pips">' + [1, 2, 3].map((i) => '<i class="' + (i <= n ? 'on' : '') + '"></i>').join('') + '</span>' + esc(r.level) + (r.why ? ': ' + esc(r.why) : '') + '</p><p class="beat"><b>Как победить:</b> ' + esc(r.rule) + '</p></article>'; }).join('');
+}
+function buildStatic() {
+  const V = D.verdict;
+  $('#v-title').textContent = V.title;
+  $('#v-lead').textContent = V.lead;
+  $('#v-fix').innerHTML = V.fix.map((t) => '<li>' + esc(t) + '</li>').join('');
+  $('#v-means').innerHTML = V.means.map((m) => '<li><b>' + esc(m.h) + '</b><span>' + esc(m.t) + '</span></li>').join('');
+  $('#rules').innerHTML = D.rules.map((r) => '<li>' + esc(r) + '</li>').join('') + '<li class="stopli"><h3>Стоп-сигналы</h3><ul>' + D.stop.items.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul><p>' + esc(D.stop.then) + '</p></li>';
+  const kinds = { work: ['var(--ink3)', 'Работа'], growth: ['var(--gold)', 'Рост'], side: ['var(--ember)', 'Подработка и учёба'], health: ['var(--moss)', 'Здоровье'] };
+  $('#sched').innerHTML = D.week.map((w) => '<li><span class="wn">' + esc(w.when) + '</span><span class="wt"><i class="kd" style="background:' + (kinds[w.kind] || kinds.work)[0] + '"></i>' + esc(w.what) + '</span><span class="wh">' + (w.hours ? esc(hrs(w.hours)) : '') + '</span></li>').join('');
+  const sum = (ks) => D.week.filter((w) => ks.includes(w.kind)).reduce((a, w) => a + (w.hours || 0), 0);
+  const grow = sum(['growth', 'side']);
+  $('#w-title').textContent = 'Неделя героя: ' + hrs(grow) + ' на рост и подработку';
+  $('#wsum').innerHTML = Object.entries(kinds).map(([k, v]) => { const h = sum([k]); return '<span><i class="kd" style="background:' + v[0] + '"></i>' + esc(v[1]) + (h ? ' — ' + esc(hrs(h)) + ' в неделю' : '') + '</span>'; }).join('');
+  $('#links').innerHTML = D.links.map((l) => '<a class="btn" href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.t) + '</a>').join('');
+  $('#p-title').textContent = D.path.title;
+  $('#p-lead').textContent = D.path.lead;
+  $('#built').textContent = 'Журнал собран ' + dfull(D.built) + ' из «Плана развития на 2027 и 5 лет вперёд» (черновик от 03.12.2026) и новых расчётов казны. Суммы — в деньгах 2026 года.';
+  $('#src').innerHTML = Object.keys(D.sources).map((k) => '<li>' + srcLink(k) + '</li>').join('');
+}
+
+/* ---------- обновление по состоянию ---------- */
+function xpNow() {
+  const q = TASKS.filter((t) => S.q[t.id]).length, g = GATES.filter((t) => S.g[t.id]).length, s = SKILLS.filter((t) => S.s[t.id]).length;
+  return { q, g, s, xp: q * D.xp.quest + g * D.xp.gate + s * D.xp.skill };
+}
+function updateQuests() {
+  for (const t of TASKS) { const el = document.getElementById('q-' + t.id); if (el) { el.checked = !!S.q[t.id]; el.closest('.chk').classList.toggle('done', !!S.q[t.id]); } }
+  for (const ch of D.chapters) { const items = TASKS.filter((t) => t.period === ch.id); const el = document.querySelector('[data-cnt="' + ch.id + '"]'); if (el) el.textContent = items.filter((t) => S.q[t.id]).length + ' из ' + items.length; }
+  document.querySelectorAll('[data-due]').forEach((el) => { const n = daysTo(el.dataset.due); const row = el.closest('[data-row]'); const done = row && S.q[row.dataset.row]; el.textContent = done ? 'сделано' : whenTxt(el.dataset.due); el.className = 'chip' + (done ? ' past' : n < 0 ? ' past' : n <= 14 ? ' hot' : ''); });
+}
+function updateForks() {
+  for (const g of GATES) {
+    const card = document.querySelector('[data-fork="' + g.id + '"]');
+    if (!card) continue;
+    card.classList.toggle('made', !!S.g[g.id]);
+    card.querySelectorAll('button[data-g]').forEach((b) => b.setAttribute('aria-pressed', String(S.g[g.id] === b.dataset.v)));
+    const w = card.querySelector('[data-when]'); const n = daysTo(g.date);
+    w.textContent = S.g[g.id] ? 'решено, +' + D.xp.gate + ' опыта' : n >= 0 ? whenTxt(g.date) : 'дата прошла, выберите ветку';
+  }
+}
+function updateSkills() {
+  for (const s of SKILLS) { const el = document.getElementById('s-' + s.id); if (el) { el.checked = !!S.s[s.id]; el.closest('.node').classList.toggle('on', !!S.s[s.id]); } }
+  for (const b of D.branches) { const el = document.querySelector('[data-bcnt="' + b.id + '"]'); if (el) el.textContent = b.skills.filter((id) => S.s[id]).length + ' из ' + b.skills.length; }
+}
+function updateHero() {
+  const x = xpNow(), per = D.xp.per_level, lvl = 1 + Math.floor(x.xp / per), into = x.xp % per;
+  $('#s-lvl').textContent = lvl;
+  $('#s-xpbar').style.width = (into / per * 100) + '%';
+  $('#s-xp').textContent = into + ' из ' + per + ' опыта до уровня ' + (lvl + 1);
+  $('#s-xpsrc').textContent = 'Квесты ' + x.q + ' из ' + TASKS.length + ', развилки ' + x.g + ' из ' + GATES.length + ', навыки ' + x.s + ' из ' + SKILLS.length;
+  const c = cur();
+  $('#s-cap').textContent = nfr.format(c.start);
+  $('#s-capbar').style.width = Math.min(100, c.start / 40 * 100) + '%';
+  const g = GATES.find((t) => !S.g[t.id] && daysTo(t.date) >= 0) || GATES.find((t) => !S.g[t.id]);
+  $('#s-gate').textContent = g ? dlong(g.date) : 'все пройдены';
+  $('#s-gateq').textContent = g ? whenTxt(g.date) + ': ' + g.question : '';
+  const t = nextTasks(1)[0];
+  $('#s-task').textContent = t ? t.text : 'все задания отмечены';
+  $('#s-taskd').textContent = t && t.due ? whenTxt(t.due) : '';
+  const base = sim(Object.assign({}, c, PRE.find((p) => p.id === DEF.preset))), stay = sim(Object.assign({}, c, PRE.find((p) => p.id === 'stay')));
+  $('#hero-lead').textContent = 'Главный квест — казна: 20 млн в ' + reachP(base.r20) + ' и 40 млн в ' + reachP(base.r40) + ', если с 2028 года доход вырастет до ~' + D.key.threshold + ' тыс. в месяц и заработает подработка. Без этого 40 млн будут только в ' + reachP(stay.r40) + '.';
+}
+function nextTasks(n) {
+  const open = TASKS.filter((t) => !S.q[t.id]);
+  const dated = open.filter((t) => t.due).sort((a, b) => pd(a.due) - pd(b.due));
+  return dated.concat(open.filter((t) => !t.due)).slice(0, n);
+}
+function updateNext() {
+  $('#nextl').innerHTML = nextTasks(3).map((t) => '<li>' + (t.due ? '<span class="chip ' + (daysTo(t.due) <= 14 ? 'hot' : '') + '">' + esc(whenTxt(t.due)) + '</span>' : '<span class="chip">без срока</span>') + '<span>' + esc(t.text) + '</span></li>').join('') || '<li>Все задания отмечены. Время годового пересмотра.</li>';
+}
+function updateTreasury() {
+  const c = cur(), sm = sim(c), pr = presetOf(c);
+  $('#t-title').textContent = 'Казна: 20 млн — в ' + reachP(sm.r20) + ', 40 млн — в ' + reachP(sm.r40);
+  document.querySelectorAll('[data-preset]').forEach((b) => b.setAttribute('aria-pressed', String(!!pr && pr.id === b.dataset.preset)));
+  $('#pwhat').textContent = pr ? pr.what + '.' : 'Свои цифры. Сценарии плана — кнопками выше.';
+  $('#c-rv').textContent = nfr.format(c.r) + '%';
+  const e31 = sm.at(2031);
+  const big = (k, r) => r ? '<div><div class="k">' + k + '</div><div class="v">' + r.y + '</div><div class="s">' + MON[r.k - 1] + '</div></div>' : '<div><div class="k">' + k + '</div><div class="v">после 2045</div><div class="s">&nbsp;</div></div>';
+  $('#t-big').innerHTML = big('20 млн', sm.r20) + big('40 млн', sm.r40) + '<div><div class="k">К концу 2031</div><div class="v">' + mln(e31.cap) + '</div><div class="s">из них доход ' + nf1.format(e31.cap - e31.inv) + '</div></div>';
+  const rows = [[20, 2028], [20, 2029], [20, 2030], [40, 2031], [40, 2032], [40, 2033], [40, 2035]];
+  const avg = (Y) => (12 * c.m27 + 12 * (Y - 2027) * c.m28) / (12 * (Y - 2026));
+  $('#need').innerHTML = '<thead><tr><th>Цель</th><th class="n">при 6%</th><th class="n">при 4%</th></tr></thead><tbody>' + rows.map(([t, Y]) => { const a = avg(Y), n6 = need(c.start, t, Y, 6), n4 = need(c.start, t, Y, 4); return '<tr><td>' + t + ' млн к концу ' + Y + '</td><td class="n' + (n6 <= a ? ' ok' : '') + '">' + nf0.format(Math.round(n6)) + '</td><td class="n' + (n4 <= a ? ' ok' : '') + '">' + nf0.format(Math.round(n4)) + '</td></tr>'; }).join('') + '</tbody>';
+  $('#need-note').textContent = 'Тыс. ₽ в месяц поровну с января 2027 года, от казны ' + nfr.format(c.start) + ' млн. Зелёным — по силам при ваших взносах в калькуляторе.';
+  $('#passive').innerHTML = '<thead><tr><th>Казна</th><th class="n">в месяц, если тратить 4–6% в год</th></tr></thead><tbody>' + [[20, '20 млн'], [40, '40 млн'], [e31.cap, 'ваша к концу 2031: ' + mln(e31.cap)]].map(([v, l]) => '<tr><td>' + esc(l) + '</td><td class="n">' + pas(v) + '</td></tr>').join('') + '</tbody>';
+  drawChart();
+}
+function updateMapSection() {
+  const c = cur(), sm = sim(c);
+  document.querySelectorAll('[data-capyr]').forEach((el) => { const y = +el.dataset.capyr; el.textContent = 'В казне к концу ' + y + ': ' + mln(sm.at(y).cap); });
+  const w = $('#m-warn');
+  if (w) w.textContent = 'Порог «капитал от 30 млн» при ваших цифрах — в ' + reachP(sm.r30) + '.';
+  $('#m-lead').textContent = 'Путь идёт через переход, рычаг и развилку к цели 2031 года. При ваших цифрах казна дойдёт до 30 млн, нужных для развилки «своё дело», в ' + reachP(sm.r30) + ', а до 20 млн — в ' + reachP(sm.r20) + '. Поэтому порог развилки лучше снизить до 20 млн.';
+}
+function updatePath() {
+  const P = D.path, c = cur(), sm = sim(c), pr = presetOf(c);
+  const isStay = !!pr && pr.id === 'stay';
+  const ap = PRE.find((p) => p.id === (isStay ? 'side' : 'stay'));
+  const alt = sim(Object.assign({}, c, { m27: ap.m27, m28: ap.m28 }));
+  const altname = isStay ? 'с ростом дохода и подработкой' : 'без роста дохода и подработки';
+  const v = { start: nfr.format(c.start), r20: reachP(sm.r20), r30: reachP(sm.r30), r40: reachP(sm.r40), alt40: reachP(alt.r40), altname, p31: pas(sm.at(2031).cap) };
+  const f = (t) => esc(fillT(t, v));
+  const scen = pr ? 'По сценарию «' + pr.name + '»' : 'По вашим цифрам';
+  $('#hzs').innerHTML = P.stages.map((s) => {
+    const e = sm.at(s.end).cap, ea = alt.at(s.end).cap;
+    const cs = scen + '. ' + altname[0].toUpperCase() + altname.slice(1) + ' — ' + mln(ea) + '.' + (s.end === 2031 ? ' 40 млн — в ' + v.r40 + '.' : '');
+    return '<article class="hz" data-stage="' + esc(s.id) + '">' +
+      '<div class="hh"><div class="hn">' + esc(s.n) + '</div><div class="hy">' + esc(s.years) + '</div><h3>' + esc(s.title) + '</h3></div>' +
+      '<div class="hr"><div class="k">Роль</div><p>' + f(s.role) + '</p></div>' +
+      '<div class="hr"><div class="k">Доход</div><p>' + f(s.income) + '</p></div>' +
+      '<div class="hr"><div class="k">Казна к концу ' + s.end + ' года</div><div><div class="cv">' + esc(nf1.format(e)) + ' <small>из 40 млн</small></div><div class="bar gold"><i style="width:' + Math.min(100, e / 40 * 100).toFixed(1) + '%"></i></div><p class="cs">' + esc(cs) + '</p></div></div>' +
+      '<div class="hr"><div class="k">Навыки</div><ul>' + s.skills.map((x) => '<li>' + f(x) + '</li>').join('') + '</ul></div>' +
+      '<div class="hg"><div class="gbox"><div class="k">' + esc(s.gate_h) + '</div><p>' + f(s.gate) + '</p></div></div>' +
+      '<div class="hr hc"><div class="k">Что изменилось</div><p>' + f(s.changed) + '</p></div>' +
+      '</article>';
+  }).join('');
+}
+function update() { updateQuests(); updateForks(); updateSkills(); updateHero(); updateNext(); updateTreasury(); updateMapSection(); updatePath(); drawMap(); }
+
+/* ---------- график казны ---------- */
+const tsvg = $('#t-svg'), tfig = $('#t-fig'), tip = $('#t-tip');
+let chartGeo = null;
+function drawChart() {
+  const W = tsvg.clientWidth, H = tsvg.clientHeight;
+  if (!W || !H) return;
+  const narrow = W < 520, c = cur(), sm = sim(c), x0 = 2027, x1 = 2036;
+  const others = PRE.filter((p) => !(p.m27 === c.m27 && p.m28 === c.m28)).map((p) => ({ p, s: sim(Object.assign({}, c, { m27: p.m27, m28: p.m28 })) }));
+  const inD = (p) => p.t <= x1 + 1e-9;
+  let ymax = 45;
+  for (const p of sm.pts) if (inD(p)) ymax = Math.max(ymax, p.cap);
+  for (const o of others) for (const p of o.s.pts) if (inD(p)) ymax = Math.max(ymax, p.cap);
+  ymax = Math.ceil(ymax / 10) * 10;
+  const M = { l: narrow ? 30 : 40, r: narrow ? 100 : 150, t: 16, b: 30 };
+  const X = (t) => M.l + (t - x0) / (x1 - x0) * (W - M.l - M.r), Y = (v) => H - M.b - v / ymax * (H - M.t - M.b);
+  const pts = sm.pts.filter(inD), last = pts[pts.length - 1];
+  let s = '';
+  const step = ymax > 80 ? 20 : 10;
+  for (let v = 0; v <= ymax; v += step) s += '<line x1="' + M.l + '" x2="' + (W - M.r + 8) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--line)" stroke-width="1"/><text x="' + (M.l - 6) + '" y="' + (Y(v) + 5) + '" text-anchor="end">' + v + '</text>';
+  for (let y = x0; y <= x1; y++) { if (narrow && (y - x0) % 2) continue; s += '<text x="' + X(y) + '" y="' + (H - 8) + '" text-anchor="middle">' + y + '</text>'; }
+  const line = (arr, f) => arr.map((p) => X(p.t).toFixed(1) + ',' + Y(f(p)).toFixed(1)).join(' ');
+  s += '<polygon points="' + X(x0) + ',' + Y(0) + ' ' + line(pts, (p) => p.inv) + ' ' + X(last.t) + ',' + Y(0) + '" fill="var(--gold2)"/>';
+  s += '<polygon points="' + line(pts, (p) => p.cap) + ' ' + line(pts.slice().reverse(), (p) => p.inv) + '" fill="var(--gold)"/>';
+  s += '<polyline points="' + line(pts, (p) => p.inv) + '" fill="none" stroke="var(--bg)" stroke-width="2"/>';
+  const labs = [];
+  for (const o of others) {
+    const op = o.s.pts.filter(inD);
+    s += '<polyline points="' + line(op, (p) => p.cap) + '" fill="none" stroke="var(--ink3)" stroke-width="1.5"/>';
+    labs.push({ y: Y(op[op.length - 1].cap), t: (narrow ? o.p.short : o.p.name) + ' ' + nf0.format(op[op.length - 1].cap) });
+  }
+  const cp = presetOf(c);
+  labs.push({ y: Y(last.cap), t: (cp ? (narrow ? cp.short : cp.name) : 'Ваш план') + ' ' + nf0.format(last.cap), main: true });
+  labs.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i - 1].y < 17) labs[i].y = labs[i - 1].y + 17;
+  const lx = X(x1) + 6;
+  for (const l of labs) s += '<text class="lab" x="' + lx + '" y="' + (Math.min(H - M.b, l.y) + 5) + '"' + (l.main ? ' style="fill:var(--gold);font-weight:700"' : '') + '>' + esc(l.t) + '</text>';
+  for (const [v, r] of [[20, sm.r20], [40, sm.r40]]) {
+    if (v > ymax) continue;
+    s += '<line x1="' + M.l + '" x2="' + X(x1) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 5"/>';
+    const tl = narrow ? v + ' млн' : (v === 20 ? 'минимум 20 млн' : 'цель 40 млн'), tlEnd = M.l + 8 + tl.length * 7.4;
+    s += '<text class="lab" x="' + (M.l + 8) + '" y="' + (Y(v) - 8) + '" style="fill:var(--ink)">' + tl + '</text>';
+    if (r) { const t = r.y + r.k / 12; if (t <= x1) { const mx = X(t), below = mx - 34 < tlEnd + 6; s += '<circle cx="' + mx + '" cy="' + Y(v) + '" r="6" fill="var(--ember)" stroke="var(--bg)" stroke-width="2"/>'; s += '<text class="lab" x="' + mx + '" y="' + (below ? Y(v) + 24 : Y(v) - 12) + '" text-anchor="middle" style="fill:var(--ember);font-weight:700">' + MON_S[r.k - 1] + ' ' + r.y + '</text>'; } }
+  }
+  s += '<line id="t-x" x1="0" x2="0" y1="' + M.t + '" y2="' + (H - M.b) + '" stroke="var(--ink)" stroke-width="1" opacity="0"/>';
+  tsvg.innerHTML = s;
+  chartGeo = { X, Y, M, W, H, x0, x1, pts };
+}
+function chartHover(ev) {
+  if (!chartGeo) return;
+  const r = tsvg.getBoundingClientRect(), g = chartGeo, x = ev.clientX - r.left;
+  const t = g.x0 + (x - g.M.l) / (g.W - g.M.l - g.M.r) * (g.x1 - g.x0);
+  if (t < g.x0 || t > g.x1) { chartLeave(); return; }
+  let best = g.pts[0];
+  for (const p of g.pts) if (Math.abs(p.t - t) < Math.abs(best.t - t)) best = p;
+  const cx = g.X(best.t);
+  const ln = document.getElementById('t-x'); if (ln) { ln.setAttribute('x1', cx); ln.setAttribute('x2', cx); ln.setAttribute('opacity', '.6'); }
+  tip.hidden = false;
+  tip.textContent = (best.y === 2026 ? 'Сейчас' : MON[best.k - 1] + ' ' + best.y) + ': ' + mln(best.cap) + ', из них доход ' + nf1.format(best.cap - best.inv);
+  const tw = tip.offsetWidth;
+  tip.style.left = Math.max(4, Math.min(g.W - tw - 4, cx - tw / 2)) + 'px';
+  tip.style.top = Math.max(4, g.Y(best.cap) - 52) + 'px';
+}
+function chartLeave() { tip.hidden = true; const ln = document.getElementById('t-x'); if (ln) ln.setAttribute('opacity', '0'); }
+tsvg.addEventListener('pointermove', chartHover);
+tsvg.addEventListener('pointerdown', chartHover);
+tsvg.addEventListener('pointerleave', chartLeave);
+
+/* ---------- карта похода ---------- */
+const msvg = $('#map-svg');
+function drawMap() {
+  const W = msvg.clientWidth, H = msvg.clientHeight;
+  if (!W || !H) return;
+  let seed = 20261208;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const X = (f) => f * W, Y = (f) => f * H, f1 = (v) => v.toFixed(1);
+  const c = cur(), sm = sim(c);
+  let s = '<defs><linearGradient id="mg-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071f22"/><stop offset="1" stop-color="#1a5055"/></linearGradient>' +
+    '<radialGradient id="mg-glow"><stop offset="0" stop-color="#ffb46b" stop-opacity=".75"/><stop offset="1" stop-color="#ffb46b" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="mg-moon"><stop offset="0" stop-color="#f6f1e2" stop-opacity=".35"/><stop offset="1" stop-color="#f6f1e2" stop-opacity="0"/></radialGradient>' +
+    '<mask id="mg-cres"><rect width="' + W + '" height="' + H + '" fill="#fff"/><circle cx="' + f1(X(.13) + H * .026) + '" cy="' + f1(Y(.15) - H * .012) + '" r="' + f1(H * .052) + '" fill="#000"/></mask>' +
+    '<g id="mg-tree"><path d="M0 -30 L10 -12 L6 -12 L13 2 L-13 2 L-6 -12 L-10 -12 Z" fill="#12463d"/><path d="M0 -30 L10 -12 L6 -12 L13 2 L1 2 Z" fill="#0b3129"/><rect x="-1.6" y="2" width="3.2" height="5" fill="#081f1d"/></g></defs>';
+  s += '<rect width="' + W + '" height="' + H + '" fill="url(#mg-sky)"/>';
+  for (let i = 0; i < 110; i++) s += '<circle cx="' + f1(rnd() * W) + '" cy="' + f1(rnd() * H * .5) + '" r="' + (rnd() * 1.2 + .3).toFixed(2) + '" fill="#e9f3ef" opacity="' + (.2 + rnd() * .55).toFixed(2) + '"/>';
+  s += '<circle cx="' + f1(X(.13)) + '" cy="' + f1(Y(.15)) + '" r="' + f1(H * .16) + '" fill="url(#mg-moon)"/><circle cx="' + f1(X(.13)) + '" cy="' + f1(Y(.15)) + '" r="' + f1(H * .05) + '" fill="#f4efe1" mask="url(#mg-cres)"/>';
+  const ridge = (base, amp, stepF, fill, snow) => {
+    const p = [];
+    let x = -30;
+    while (x < W + 60) { p.push([x, Y(base) - rnd() * Y(amp)]); x += W * stepF * (.6 + rnd() * .8); }
+    let o = '<path d="M-30 ' + H + ' L' + p.map((q) => f1(q[0]) + ' ' + f1(q[1])).join(' L') + ' L' + (W + 60) + ' ' + H + ' Z" fill="' + fill + '"/>';
+    if (snow) for (let i = 1; i < p.length - 1; i++) {
+      const a = p[i - 1], b = p[i], d = p[i + 1];
+      if (b[1] > a[1] || b[1] > d[1] || b[1] > Y(base) - Y(amp) * .45) continue;
+      const k = .26, l = [b[0] + (a[0] - b[0]) * k, b[1] + (a[1] - b[1]) * k], r = [b[0] + (d[0] - b[0]) * k, b[1] + (d[1] - b[1]) * k];
+      o += '<path d="M' + f1(l[0]) + ' ' + f1(l[1]) + ' L' + f1(b[0]) + ' ' + f1(b[1]) + ' L' + f1(r[0]) + ' ' + f1(r[1]) + ' L' + f1((b[0] + r[0]) / 2) + ' ' + f1(r[1] - 3) + ' L' + f1(b[0]) + ' ' + f1(l[1] + 4) + ' Z" fill="#e6f0ec" opacity=".85"/>';
+    }
+    return o;
+  };
+  s += ridge(.5, .2, .07, '#1d5257', true);
+  const A = [X(.905), Y(.15)], bl = [X(.7), Y(.92)], bm = [X(.87), Y(.92)], br = [X(1.08), Y(.92)];
+  s += '<path d="M' + f1(A[0]) + ' ' + f1(A[1]) + ' L' + f1(bl[0]) + ' ' + f1(bl[1]) + ' L' + f1(bm[0]) + ' ' + f1(bm[1]) + ' Z" fill="#2b6b6c"/>';
+  s += '<path d="M' + f1(A[0]) + ' ' + f1(A[1]) + ' L' + f1(bm[0]) + ' ' + f1(bm[1]) + ' L' + f1(br[0]) + ' ' + f1(br[1]) + ' Z" fill="#123c41"/>';
+  const sn = (t, p) => [A[0] + (p[0] - A[0]) * t, A[1] + (p[1] - A[1]) * t];
+  const s1 = sn(.2, bl), s2 = sn(.24, bm), s3 = sn(.2, br), s4 = sn(.12, bm);
+  s += '<path d="M' + f1(A[0]) + ' ' + f1(A[1]) + ' L' + f1(s1[0]) + ' ' + f1(s1[1]) + ' L' + f1(s1[0] + (s2[0] - s1[0]) * .5) + ' ' + f1(s2[1] - 6) + ' L' + f1(s2[0]) + ' ' + f1(s2[1]) + ' Z" fill="#f2f6f3"/>';
+  s += '<path d="M' + f1(A[0]) + ' ' + f1(A[1]) + ' L' + f1(s2[0]) + ' ' + f1(s2[1]) + ' L' + f1(s4[0] + 8) + ' ' + f1(s3[1] - 4) + ' L' + f1(s3[0]) + ' ' + f1(s3[1]) + ' Z" fill="#b9cfcb"/>';
+  s += ridge(.66, .12, .09, '#164549', false);
+  s += ridge(.8, .06, .12, '#10393d', false);
+  const trees = [];
+  for (let i = 0; i < 46; i++) { const x = rnd() * W, y = Y(.86 + rnd() * .12), k = .6 + rnd() * .7; if (x > X(.66) && x < X(1) && y < Y(.9)) continue; trees.push([x, y, k]); }
+  trees.sort((a, b) => a[1] - b[1]);
+  for (const t of trees) s += '<use href="#mg-tree" transform="translate(' + f1(t[0]) + ' ' + f1(t[1]) + ') scale(' + t[2].toFixed(2) + ')"/>';
+  const N = {
+    start: { x: .065, y: .86 }, h2027: { x: .23, y: .72 }, h2028: { x: .39, y: .83 }, h2029: { x: .545, y: .66 },
+    'h-own': { x: .7, y: .46 }, 'h-principal': { x: .72, y: .83 }, h2031: { x: .905, y: .16 },
+  };
+  for (const k in N) { N[k].X = X(N[k].x); N[k].Y = Y(N[k].y); }
+  const seg = (a, b) => { const mx = (a.X + b.X) / 2; return 'M' + f1(a.X) + ' ' + f1(a.Y) + ' C' + f1(mx) + ' ' + f1(a.Y) + ' ' + f1(mx) + ' ' + f1(b.Y) + ' ' + f1(b.X) + ' ' + f1(b.Y); };
+  const main = [['start', 'h2027'], ['h2027', 'h2028'], ['h2028', 'h2029']];
+  const own = [['h2029', 'h-own'], ['h-own', 'h2031']], pri = [['h2029', 'h-principal'], ['h-principal', 'h2031']];
+  const road = (list, col, dash, id) => list.map(([a, b], i) => '<path d="' + seg(N[a], N[b]) + '" fill="none" stroke="#06191b" stroke-width="10" stroke-linecap="round" opacity=".75"/><path' + (id ? ' id="' + id + i + '"' : '') + ' d="' + seg(N[a], N[b]) + '" fill="none" stroke="' + col + '" stroke-width="3" stroke-linecap="round" stroke-dasharray="' + dash + '"/>').join('');
+  s += road(pri, '#e9e2d2', '2 7') + road(own, '#9fd383', '7 6') + road(main, '#ff7849', '9 6', 'mg-seg');
+  const flag = (n, col, big) => { const h = big ? 50 : 36, w = big ? 30 : 22; return '<g transform="translate(' + f1(n.X) + ' ' + f1(n.Y) + ')"><ellipse cx="0" cy="2" rx="10" ry="3" fill="#03100f" opacity=".6"/><line x1="0" y1="2" x2="0" y2="' + -h + '" stroke="#efe8d8" stroke-width="2.2"/><path d="M1 ' + -h + ' h' + w + ' l-7 ' + (w * .3) + ' l7 ' + (w * .3) + ' h-' + w + ' Z" fill="' + col + '"/><path d="M1 ' + -h + ' h' + w + ' l-7 ' + (w * .3) + ' H1 Z" fill="#fff" opacity=".18"/></g>'; };
+  s += flag(N.h2027, '#ff7849') + flag(N.h2028, '#ff7849') + flag(N.h2029, '#f2c457') + flag(N['h-own'], '#9fd383') + flag(N['h-principal'], '#efe8d8') + flag(N.h2031, '#f2c457', true);
+  const cf = N.start;
+  s += '<g transform="translate(' + f1(cf.X + 30) + ' ' + f1(cf.Y + 4) + ')"><circle r="26" fill="url(#mg-glow)"/><path d="M-11 4 L11 -1 M-11 -1 L11 4" stroke="#5a3a22" stroke-width="4" stroke-linecap="round"/><path d="M-7 0 Q-6 -14 0 -22 Q4 -12 8 -9 Q9 -3 6 0 Z" fill="#ff7849"/><path d="M-3 0 Q-2 -9 1 -14 Q4 -7 4 0 Z" fill="#f2c457"/></g>';
+  const pos = heroPos(N);
+  s += '<g id="mg-hero" transform="translate(' + f1(pos[0]) + ' ' + f1(pos[1]) + ')"><ellipse cx="0" cy="1" rx="13" ry="3.5" fill="#03100f" opacity=".6"/><path d="M-10 0 L-5 -25 Q0 -31 5 -25 L10 0 Z" fill="#c9542f"/><path d="M0 -30 Q5 -25 10 0 L4 0 Q4 -16 0 -30 Z" fill="#ff7849"/><circle cx="0" cy="-31" r="6.5" fill="#7a3019"/><path d="M1.5 -33 L6 -30.5 L1.5 -28 Z" fill="#f3eee3"/><line x1="-11" y1="2" x2="-14" y2="-38" stroke="#8a6a44" stroke-width="2.4" stroke-linecap="round"/><circle cx="-14" cy="-40" r="13" fill="url(#mg-glow)"/><rect x="-16.5" y="-43" width="5" height="6" rx="1.2" fill="#ffd27a"/></g>';
+  const T = (x, y, cls, anchor, html) => '<text x="' + f1(x) + '" y="' + f1(y) + '" class="' + cls + '" text-anchor="' + anchor + '">' + html + '</text>';
+  const capAt = (y) => mln(sm.at(y).cap);
+  const lab = (n, dy, anchor, dx, l1, l2) => { let o = T(n.X + dx, n.Y + dy, '', anchor, l1); if (l2) o += T(n.X + dx, n.Y + dy + 19, 'cap', anchor, esc(l2)); return o; };
+  const yr = (a, b) => '<tspan class="yr">' + esc(a) + '</tspan> ' + esc(b);
+  s += T(cf.X - 18, cf.Y - 62, 'here', 'start', 'Вы здесь') + T(cf.X - 18, cf.Y - 43, 'cap', 'start', 'казна ' + esc(nfr.format(c.start)) + ' млн');
+  s += lab(N.h2027, -66, 'middle', 10, yr('2027', D.map_short.h2027), capAt(2027));
+  s += lab(N.h2028, 26, 'middle', 0, yr('2028', D.map_short.h2028), capAt(2028));
+  s += lab(N.h2029, -66, 'middle', 10, yr('2029', D.map_short.h2029), capAt(2029));
+  s += lab(N['h-own'], -66, 'middle', 10, yr('2030–31', D.map_short['h-own']));
+  s += lab(N['h-principal'], 26, 'middle', 0, yr('2030–31', D.map_short['h-principal']));
+  s += lab(N.h2031, -26, 'end', -16, yr('2031', D.map_short.h2031), capAt(2031) + ' по расчёту');
+  msvg.innerHTML = s;
+}
+function heroPos(N) {
+  const stops = [['start', '2026-12-01'], ['h2027', '2027-12-31'], ['h2028', '2028-12-31'], ['h2029', '2029-12-31']];
+  for (let i = 0; i < stops.length - 1; i++) {
+    const a = pd(stops[i][1]), b = pd(stops[i + 1][1]);
+    if (today <= b) {
+      const f = Math.max(0, Math.min(1, (today - a) / (b - a)));
+      const n0 = N[stops[i][0]], n1 = N[stops[i + 1][0]];
+      if (f < .04) return [n0.X, n0.Y];
+      const mx = (n0.X + n1.X) / 2, u = 1 - f;
+      return [u * u * u * n0.X + 3 * u * u * f * mx + 3 * u * f * f * mx + f * f * f * n1.X, u * u * u * n0.Y + 3 * u * u * f * n0.Y + 3 * u * f * f * n1.Y + f * f * f * n1.Y];
+    }
+  }
+  return [N.h2029.X, N.h2029.Y];
+}
+
+/* ---------- события ---------- */
+function setMark(kind, id, val) {
+  if (val == null) delete S[kind][id]; else S[kind][id] = val;
+  saveLocal(); push(kind + ':' + id, val == null ? null : val);
+  updateQuests(); updateForks(); updateSkills(); updateHero(); updateNext();
+}
+document.addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.matches('input[data-q]')) setMark('q', t.dataset.q, t.checked ? true : null);
+  else if (t.matches('input[data-s]')) setMark('s', t.dataset.s, t.checked ? true : null);
+});
+const inp = { start: $('#c-start'), m27: $('#c-m27'), m28: $('#c-m28'), r: $('#c-r') };
+function fillInputs() { const c = cur(); for (const k in inp) if (document.activeElement !== inp[k]) inp[k].value = c[k]; }
+function setCalc(patch) {
+  const c = Object.assign(cur(), patch);
+  const pr = presetOf(c);
+  S.calc = { start: c.start, m27: c.m27, m28: c.m28, r: c.r, preset: pr ? pr.id : null };
+  saveLocal(); pushCalc();
+  updateTreasury(); updateMapSection(); updatePath(); updateHero(); drawMap();
+}
+for (const k in inp) inp[k].addEventListener('input', () => { const v = parseFloat(String(inp[k].value).replace(',', '.')); if (isFinite(v) && v >= 0) setCalc({ [k]: v }); });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-g]');
+  if (b) { const id = b.dataset.g, v = b.dataset.v; setMark('g', id, S.g[id] === v ? null : v); return; }
+  const p = e.target.closest('button[data-preset]');
+  if (p) { const pr = PRE.find((x) => x.id === p.dataset.preset); if (pr) { setCalc({ m27: pr.m27, m28: pr.m28 }); fillInputs(); } return; }
+  if (e.target.closest('#c-reset')) { setCalc({ start: DEF.start, m27: DEF.m27, m28: DEF.m28, r: DEF.r }); fillInputs(); }
+});
+
+/* ---------- старт ---------- */
+buildQuests(); buildForks(); buildTreasury(); buildSkills(); buildMapSection(); buildThreats(); buildStatic();
+fillInputs(); update();
+let lastW = { m: 0, t: 0 };
+const ro = new ResizeObserver(() => {
+  if (msvg.clientWidth !== lastW.m) { lastW.m = msvg.clientWidth; drawMap(); }
+  if (tsvg.clientWidth !== lastW.t) { lastW.t = tsvg.clientWidth; drawChart(); }
+});
+ro.observe(msvg); ro.observe(tsvg);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawMap(); drawChart(); });
+const tryConnect = (n) => { if (window.claude && typeof window.claude.use === 'function') connect(); else if (n > 0) setTimeout(() => tryConnect(n - 1), 1000); };
+tryConnect(5);
+}
+</script>
+</body>
+</html>
